@@ -1,0 +1,4 @@
+/* Direction icons point the other way when the page is right to left. */
+[dir='rtl'] .pp-icon--dir {
+  transform: scaleX(-1);
+}

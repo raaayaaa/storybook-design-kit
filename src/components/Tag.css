@@ -1,0 +1,35 @@
+.pp-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 var(--pp-space-3);
+  border-radius: var(--pp-radius-pill);
+  font-size: var(--pp-text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pp-tag--neutral {
+  background: var(--pp-color-border);
+  color: var(--pp-color-text);
+}
+
+.pp-tag--brand {
+  background: var(--pp-color-brand-soft);
+  color: var(--pp-color-brand-strong);
+}
+
+.pp-tag--accent {
+  background: var(--pp-color-accent-soft);
+  color: var(--pp-color-accent-strong);
+}
+
+.pp-tag--success {
+  background: var(--pp-color-success-soft);
+  color: var(--pp-color-success-strong);
+}
+
+.pp-tag--warning {
+  background: var(--pp-color-warning-soft);
+  color: var(--pp-color-warning-strong);
+}

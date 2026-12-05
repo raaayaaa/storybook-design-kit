@@ -1,0 +1,48 @@
+# Builds the example Storybook and puts it online on GitHub Pages.
+name: Demo
+
+# Runs only when started by hand: Actions, Demo, Run workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # the maps' pictures at the size the maps show: taken once in storybook dev, then used by the build
+      - name: Take the map pictures
+        run: |
+          npx storybook dev -p 6006 --ci --no-open > dev.log 2>&1 &
+          for i in $(seq 1 120); do curl -sf http://localhost:6006/index.json > /dev/null && break; sleep 2; done
+          node .github/scripts/warm-pictures.mjs
+          kill %1 || true
+      - run: npm run build-storybook
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: storybook-static
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

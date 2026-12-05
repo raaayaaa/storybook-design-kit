@@ -1,0 +1,30 @@
+{
+  "name": "pawprint",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.9.0"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "11.0.2",
+    "@storybook/react-vite": "11.0.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "playwright": "^1.56.0",
+    "storybook": "11.0.2",
+    "storybook-design-kit": "file:./design-kit",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.0"
+  }
+}

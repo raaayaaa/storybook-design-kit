@@ -1,0 +1,57 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+/* The app fills its container, not the browser window, so it fits any frame or device size it is shown in. */
+#root,
+#storybook-root,
+.pp-story-root {
+  min-height: 100%;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* In the real app the page itself is the container the screens measure. */
+#root, #storybook-root { container-type: inline-size; }
+
+/* On a docs page Storybook leaves #storybook-root empty above the docs; without this it takes a whole screen of height. */
+#storybook-root:empty {
+  display: none;
+}
+
+body {
+  font-family: var(--pp-font);
+  font-size: var(--pp-text-md);
+  line-height: 1.4;
+  color: var(--pp-color-text);
+  background: var(--pp-color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+/* In Storybook a component sits on the canvas as it is: no page colour behind it. Screens bring their own page colour (.pp-screen). */
+html:has(#storybook-root) body { background: transparent; }

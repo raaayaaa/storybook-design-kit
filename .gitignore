@@ -1,0 +1,10 @@
+node_modules
+/dist
+storybook-static
+*.log
+*.tsbuildinfo
+.DS_Store
+.env*
+
+# made by the design kit at every start
+design/journeys-alone.stories.js

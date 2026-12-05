@@ -1,0 +1,49 @@
+.pp-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pp-ring svg {
+  transform: rotate(-90deg);
+}
+
+.pp-ring__track {
+  stroke: var(--pp-color-brand-soft);
+}
+
+.pp-ring__bar {
+  stroke: var(--pp-color-brand);
+  transition: stroke-dashoffset 400ms ease;
+}
+
+.pp-ring--accent .pp-ring__track {
+  stroke: var(--pp-color-accent-soft);
+}
+
+.pp-ring--accent .pp-ring__bar {
+  stroke: var(--pp-color-accent);
+}
+
+.pp-ring__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.pp-ring__value {
+  font-size: var(--pp-text-xl);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.pp-ring__label {
+  font-size: var(--pp-text-sm);
+  color: var(--pp-color-muted);
+}

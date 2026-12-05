@@ -1,0 +1,67 @@
+.pp-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pp-space-4);
+  flex: 1;
+}
+
+.pp-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pp-space-2);
+  font-size: var(--pp-text-sm);
+  font-weight: 700;
+  color: var(--pp-color-text);
+}
+
+.pp-field input,
+.pp-field select,
+.pp-field textarea {
+  font: inherit;
+  font-size: var(--pp-text-md);
+  font-weight: 400;
+  color: var(--pp-color-text);
+  background: var(--pp-color-surface);
+  border: 1px solid var(--pp-color-border);
+  border-radius: var(--pp-radius-md);
+  padding: var(--pp-space-3) var(--pp-space-4);
+  min-height: 48px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.pp-field input:focus-visible,
+.pp-field select:focus-visible,
+.pp-field textarea:focus-visible {
+  outline: 2px solid var(--pp-color-brand-fill);
+  outline-offset: 1px;
+}
+
+.pp-form__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pp-space-3);
+  margin-top: auto;
+}
+
+.pp-field--error input,
+.pp-field--error select {
+  border-color: var(--pp-color-warning-strong);
+  border-width: 2px;
+}
+
+.pp-field__error {
+  font-size: var(--pp-text-sm);
+  font-weight: 600;
+  color: var(--pp-color-warning-strong);
+}
+
+/* The dropdown's chevron sits as far from the right edge as the text sits from the left edge. */
+.pp-field select {
+  appearance: none;
+  padding-right: calc(var(--pp-space-4) * 2 + 12px);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237a6558' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--pp-space-4) center;
+  cursor: pointer;
+}

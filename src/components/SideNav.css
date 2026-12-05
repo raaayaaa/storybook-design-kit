@@ -1,0 +1,55 @@
+.pp-sidenav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pp-space-1);
+  width: 240px;
+  flex: none;
+  padding: var(--pp-space-6) var(--pp-space-4);
+  background: var(--pp-color-surface);
+  border-right: 1px solid var(--pp-color-border);
+}
+
+.pp-sidenav__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--pp-space-3);
+  padding: 0 var(--pp-space-3) var(--pp-space-5);
+  font-size: var(--pp-text-lg);
+  font-weight: 700;
+}
+
+.pp-sidenav__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--pp-radius-md);
+  background: var(--pp-color-brand-fill);
+  color: var(--pp-color-on-brand);
+}
+
+.pp-sidenav__item {
+  display: flex;
+  align-items: center;
+  gap: var(--pp-space-3);
+  padding: var(--pp-space-3);
+  border-radius: var(--pp-radius-md);
+  font-size: var(--pp-text-md);
+  font-weight: 600;
+  color: var(--pp-color-muted);
+  text-decoration: none;
+}
+
+.pp-sidenav__item:hover {
+  background: var(--pp-color-surface-hover);
+}
+
+.pp-sidenav__item.active {
+  background: var(--pp-color-brand-soft);
+  color: var(--pp-color-brand-strong);
+}
+
+.pp-sidenav__item:focus-visible {
+  outline: 3px solid var(--pp-color-accent);
+}

@@ -1,0 +1,58 @@
+/* Pawprint design tokens */
+:root {
+  /* Colour */
+  --pp-color-bg: #fff8f1;
+  --pp-color-surface: #ffffff;
+  --pp-color-text: #2b1d14;
+  --pp-color-muted: #7a6558;
+  --pp-color-border: #f0e2d6;
+  --pp-color-brand: #f2843a;
+  --pp-color-brand-strong: #a84b0f;
+  --pp-color-brand-soft: #fde7d6;
+  --pp-color-accent: #1f9e94;
+  --pp-color-accent-soft: #d8f1ee;
+  --pp-color-success: #25774a;
+  --pp-color-warning: #d99a00;
+
+  /* Colour helpers */
+  --pp-color-surface-hover: #fffcf9;
+  --pp-color-brand-fill: #a84b0f;
+  --pp-color-brand-fill-hover: #a84b0f;
+  --pp-color-on-brand: #ffffff;
+  --pp-color-accent-strong: #12675f;
+  --pp-color-success-soft: #dcf0e3;
+  --pp-color-success-strong: #1f6b41;
+  --pp-color-warning-soft: #fbefcc;
+  --pp-color-warning-strong: #7a5600;
+  --pp-color-map: #e8f3ee;
+  --pp-color-map-grid: rgba(31, 158, 148, 0.12);
+  --pp-color-map-road: #ffffff;
+  --pp-color-map-park: #cfe8d6;
+
+  /* Spacing, 4 px scale */
+  --pp-space-1: 4px;
+  --pp-space-2: 8px;
+  --pp-space-3: 12px;
+  --pp-space-4: 16px;
+  --pp-space-5: 20px;
+  --pp-space-6: 24px;
+  --pp-space-7: 28px;
+  --pp-space-8: 32px;
+
+  /* Radius */
+  --pp-radius-sm: 8px;
+  --pp-radius-md: 14px;
+  --pp-radius-lg: 22px;
+  --pp-radius-pill: 999px;
+
+  /* Type */
+  --pp-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --pp-text-sm: 13px;
+  --pp-text-md: 15px;
+  --pp-text-lg: 18px;
+  --pp-text-xl: 26px;
+
+  /* Shadow */
+  --pp-shadow-1: 0 1px 2px rgba(43, 29, 20, 0.06), 0 2px 8px rgba(43, 29, 20, 0.05);
+  --pp-shadow-2: 0 4px 12px rgba(43, 29, 20, 0.08), 0 12px 32px rgba(43, 29, 20, 0.08);
+}

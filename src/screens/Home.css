@@ -1,0 +1,51 @@
+.home-goal {
+  display: flex;
+  align-items: center;
+  gap: var(--pp-space-5);
+}
+
+.home-goal__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pp-space-2);
+}
+
+.home-goal__big {
+  font-size: var(--pp-text-lg);
+  font-weight: 700;
+}
+
+.home-meal {
+  display: flex;
+  align-items: center;
+  gap: var(--pp-space-3);
+}
+
+.home-meal__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--pp-radius-md);
+  background: var(--pp-color-accent-soft);
+  color: var(--pp-color-accent-strong);
+  flex-shrink: 0;
+}
+
+.home-cta {
+  margin-top: auto;
+  padding-top: var(--pp-space-2);
+}
+
+/* Desktop: the goal on the left, meal and reminder on the right, the button below, not stretched. */
+@container (min-width: 900px) {
+  .home-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+  }
+  .home-body > :nth-child(1) { grid-row: span 2; }
+  .home-body > .home-cta { grid-column: 1 / -1; margin-top: var(--pp-space-4); }
+  .home-cta .pp-button--full { width: auto; min-width: 240px; }
+}

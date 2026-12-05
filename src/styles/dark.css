@@ -1,0 +1,26 @@
+/* Pawprint dark mode: the --pp-* roles, set by data-mode="dark" on <html>.
+ * Light mode is src/tokens.css itself. */
+
+[data-mode='dark'] {
+  --pp-color-bg: #1a120d;
+  --pp-color-surface: #261b15;
+  --pp-color-surface-hover: #30241c;
+  --pp-color-text: #f7ede5;
+  --pp-color-muted: #c4ada0;
+  --pp-color-border: #45352b;
+  --pp-color-brand: #f2843a;
+  --pp-color-brand-strong: #f6a066;
+  --pp-color-brand-soft: #42291a;
+  --pp-color-brand-fill: #f2843a;
+  --pp-color-brand-fill-hover: #f69b5e;
+  --pp-color-on-brand: #2b1d14;
+  --pp-color-accent: #3cc4b8;
+  --pp-color-accent-soft: #15393a;
+  --pp-color-accent-strong: #86e0d6;
+  --pp-color-success: #62cc8f;
+  --pp-color-success-soft: #173222;
+  --pp-color-success-strong: #9be3b7;
+  --pp-color-warning: #f0b429;
+  --pp-color-warning-soft: #3b2e0c;
+  --pp-color-warning-strong: #f6d27a;
+}

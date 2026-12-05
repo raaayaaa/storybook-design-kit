@@ -1,0 +1,101 @@
+/** What Review mode takes: which story tags mean work in progress. */
+export type ReviewModeSettings = {
+    /** Stories with any of these tags are work in progress. Default: `['wip']`. */
+    tags?: string[];
+    /** Stories with any of these tags are never hidden, even if they also carry a work in progress tag. Default: none. */
+    keepTags?: string[];
+};
+/** What Screen sizes takes. */
+export type ScreenSizesSettings = {
+    /** Widths in px where the app's layout changes. Default: the widths in the story's CSS, else none. */
+    breakpoints?: number[];
+};
+/**
+ * The channel event `storybook-design-kit/screen-size` (the kit's name, then `/screen-size`), sent on every change of the screen size.
+ * `w` and `h` are what the app sees: the CSS size of the preview (the device's screen, without status bar, home line or window bar).
+ * With the size off, `kind` is `'off'` and `w`, `h` and `device` are `null`.
+ */
+export type ScreenSizeEvent = {
+    w: number | null;
+    h: number | null;
+    kind: 'off' | 'phone' | 'tablet' | 'desktop';
+    landscape: boolean;
+    frame: boolean;
+    device: string | null;
+};
+/** One visible text found on the screen, before any pretend language. `id` is stable for one scan. */
+export type ScannedText = {
+    id: string;
+    text: string;
+};
+/** A small coloured label a plug-in can put on a text. */
+export type ContentBadge = {
+    label: string;
+    color?: string;
+};
+/** One line of the list in the Content panel. */
+export type ContentItem = {
+    id: string;
+    text: string;
+    badge?: ContentBadge;
+    detail?: string;
+};
+/** A plug-in a host can set as `parameters.designKit.contentReader` (in its preview file). */
+export type ContentReader = {
+    /** Called once per reader, when the panel is first opened (tried again at the next open if it failed). */
+    load?: () => Promise<void>;
+    /** Gets the scan of the original texts; returns what the panel shows. */
+    read: (texts: readonly ScannedText[], ctx: {
+        storyId: string;
+        globals: Record<string, unknown>;
+    }) => {
+        items: ContentItem[];
+        note?: string;
+    };
+};
+/** Accessibility's settings. */
+export type AccessibilitySettings = {
+    /** Small text: text under this size (px) is a problem. Default 14. */
+    minTextPx?: number;
+};
+/** Design check's settings. */
+export type DesignCheckSettings = {
+    /** The design tokens: a JSON file or a folder of them (W3C design tokens, Tokens Studio, Style Dictionary), from the project's folder. Default: found in the project, else Tailwind's config, else the page's CSS variables. */
+    tokens?: string;
+};
+/** Journeys' settings. */
+export type JourneySettings = {
+    /** `false`: only the journeys written in `design/journeys`, none from the code. */
+    code?: boolean;
+};
+/** Which products are on. A product is on only when set to `true`; leave it out (or `false`) and nothing of it loads. */
+export type KitProducts = {
+    /** Accessibility: "Simulate", "Highlight on the screen" and "Accessibility issues" in the Design kit tab. `true`, or an object with its settings. */
+    accessibility?: boolean | AccessibilitySettings;
+    /** Release 3: a "Content" panel: pretend language, digits, length, direction and the list of the texts on the screen. */
+    content?: boolean;
+    /** Design check: the app's design system (tokens file, Tailwind, CSS variables) with its themes, in the Design kit tab. `true`, or an object with its settings. */
+    designCheck?: boolean | DesignCheckSettings;
+    /** Journeys: journey maps (stories tagged `kind:map`), read from the project's code and stories, with Edit layout (storybook dev only). `true`, or an object with its settings. */
+    journey?: boolean | JourneySettings;
+    /** Layout guides: the screen's margins, padding and content column, read from the app's CSS. */
+    layoutGuides?: boolean;
+    /** Edit mode: status, work in progress, the Controls and new states, saved into the stories files (storybook dev only). */
+    edit?: boolean;
+    /** Mode: the app's own light and dark (and high contrast) when it has them, else a rough one from its own colours. */
+    mode?: boolean;
+    /** Release 1: QR code and Embed link in the toolbar. */
+    share?: boolean;
+    /** Release 4: a "Screen size" panel: show the story at a phone, tablet or desktop size, with or without a drawn device around it. `true`, or an object with the breakpoints. */
+    screenSizes?: boolean | ScreenSizesSettings;
+    /** Release 2: a toolbar switch "Hide work in progress". `true` uses the tag `wip`; an object sets the tag names. */
+    reviewMode?: boolean | ReviewModeSettings;
+};
+/** The options of the addon entry in the host's main.ts: `{ name: 'storybook-design-kit', options: { products: { share: true } } }`. */
+export type KitOptions = {
+    products?: KitProducts;
+    /** Greyed-out "coming soon" buttons and cards in the places of products that are switched off, to show what the kit has. Off by default. */
+    comingSoon?: boolean;
+    /** The guide page (what each tool does, only the tools that are on), opened from the book at the right of the toolbar. On by default; `false` leaves it out. */
+    guide?: boolean;
+};

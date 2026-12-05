@@ -1,0 +1,34 @@
+.pp-stat-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pp-space-1);
+  padding: var(--pp-space-4);
+  border-radius: var(--pp-radius-md);
+  background: var(--pp-color-surface);
+  box-shadow: var(--pp-shadow-1);
+  min-width: 0;
+}
+
+.pp-stat-tile--tint {
+  background: var(--pp-color-brand-soft);
+  box-shadow: none;
+}
+
+.pp-stat-tile__value {
+  font-size: var(--pp-text-xl);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.pp-stat-tile__unit {
+  font-size: var(--pp-text-md);
+  font-weight: 600;
+  color: var(--pp-color-muted);
+  margin-left: 2px;
+}
+
+.pp-stat-tile__label {
+  font-size: var(--pp-text-sm);
+  color: var(--pp-color-muted);
+}

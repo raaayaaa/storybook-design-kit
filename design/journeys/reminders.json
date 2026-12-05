@@ -1,0 +1,74 @@
+{
+  "title": "Reminders",
+  "steps": [
+    {
+      "id": "reminders",
+      "story": "journeys-reminders-reminders--default",
+      "name": "Reminders",
+      "states": [
+        {
+          "id": "reminders-saved",
+          "story": "journeys-reminders-reminders--saved",
+          "name": "Saved"
+        },
+        {
+          "id": "reminders-empty",
+          "story": "journeys-reminders-reminders--empty",
+          "name": "Empty",
+          "kind": "Empty"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "story": "journeys-reminders-reminder-detail--default",
+      "name": "Reminder detail",
+      "states": [
+        {
+          "id": "detail-done",
+          "story": "journeys-reminders-reminder-detail--done",
+          "name": "Done"
+        }
+      ]
+    },
+    {
+      "id": "add",
+      "story": "journeys-reminders-add-reminder--default",
+      "name": "Add reminder",
+      "states": [
+        {
+          "id": "add-filled",
+          "story": "journeys-reminders-add-reminder--filled",
+          "name": "Filled"
+        },
+        {
+          "id": "add-missing",
+          "story": "journeys-reminders-add-reminder--missing-field",
+          "name": "Missing field",
+          "kind": "Error"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "reminders",
+      "to": "detail"
+    },
+    {
+      "from": "reminders",
+      "to": "add",
+      "words": "Add reminder"
+    },
+    {
+      "from": "detail",
+      "to": "reminders",
+      "words": "Back to Reminders"
+    },
+    {
+      "from": "add",
+      "to": "reminders",
+      "words": "Save"
+    }
+  ]
+}

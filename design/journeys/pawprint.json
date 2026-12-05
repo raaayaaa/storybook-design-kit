@@ -1,0 +1,150 @@
+{
+  "title": "Pawprint",
+  "stages": [
+    {
+      "title": "Home",
+      "steps": [
+        {
+          "id": "home",
+          "story": "journeys-home-home--default",
+          "name": "Home",
+          "states": [
+            {
+              "id": "home-goal-met",
+              "story": "journeys-home-home--goal-met",
+              "name": "Goal met"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Walk",
+      "steps": [
+        {
+          "id": "walk",
+          "story": "journeys-walk-walk--walking",
+          "name": "Walk",
+          "states": [
+            {
+              "id": "walk-paused",
+              "story": "journeys-walk-walk--paused",
+              "name": "Paused"
+            },
+            {
+              "id": "walk-gps-lost",
+              "story": "journeys-walk-walk--gps-lost",
+              "name": "GPS lost",
+              "kind": "Error"
+            },
+            {
+              "id": "walk-just-started",
+              "story": "journeys-walk-walk--just-started",
+              "name": "Just started"
+            },
+            {
+              "id": "walk-long",
+              "story": "journeys-walk-walk--long-walk",
+              "name": "Long walk"
+            }
+          ]
+        },
+        {
+          "id": "summary",
+          "story": "journeys-walk-walk-summary--default",
+          "name": "Walk summary"
+        },
+        {
+          "id": "history",
+          "story": "journeys-walk-walk-history--default",
+          "name": "Walk history",
+          "states": [
+            {
+              "id": "history-empty",
+              "story": "journeys-walk-walk-history--empty",
+              "name": "Empty",
+              "kind": "Empty"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Profile",
+      "steps": [
+        {
+          "id": "profile",
+          "story": "journeys-profile-profile--default",
+          "name": "Profile",
+          "states": [
+            {
+              "id": "profile-updated",
+              "story": "journeys-profile-profile--updated",
+              "name": "Updated"
+            }
+          ]
+        },
+        {
+          "id": "edit-profile",
+          "story": "journeys-profile-edit-profile--default",
+          "name": "Edit profile",
+          "states": [
+            {
+              "id": "edit-profile-unsaved",
+              "story": "journeys-profile-edit-profile--unsaved-changes",
+              "name": "Unsaved changes"
+            }
+          ]
+        },
+        {
+          "id": "to-reminders",
+          "kind": "Another journey",
+          "name": "Reminders",
+          "opens": "journeys-reminders-map--map"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "home",
+      "to": "walk",
+      "words": "Start walk"
+    },
+    {
+      "from": "walk",
+      "to": "summary",
+      "words": "End walk"
+    },
+    {
+      "from": "summary",
+      "to": "history",
+      "words": "See all walks"
+    },
+    {
+      "from": "summary",
+      "to": "home",
+      "words": "Back home"
+    },
+    {
+      "from": "history",
+      "to": "walk",
+      "words": "Start a walk"
+    },
+    {
+      "from": "profile",
+      "to": "edit-profile",
+      "words": "Edit"
+    },
+    {
+      "from": "edit-profile",
+      "to": "profile",
+      "words": "Save"
+    },
+    {
+      "from": "profile",
+      "to": "to-reminders",
+      "words": "Maple Street Vets"
+    }
+  ]
+}

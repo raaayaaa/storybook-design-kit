@@ -1,0 +1,77 @@
+{
+  "name": "storybook-design-kit",
+  "version": "0.4.0",
+  "description": "A design kit for Storybook. One package, products you switch on one by one: Share, Review mode, Content, Screen size, Layout guides, Mode, Accessibility, Design check, Edit and Journeys.",
+  "keywords": [
+    "storybook-addons",
+    "storybook-addon",
+    "storybook",
+    "design",
+    "design-system",
+    "design-tokens",
+    "accessibility",
+    "user-journey",
+    "qr-code",
+    "review",
+    "designers"
+  ],
+  "license": "MIT",
+  "author": "Raya Boustan",
+  "private": true,
+  "type": "commonjs",
+  "main": "./preset.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./preset.js"
+    },
+    "./preset": "./preset.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "preset.js",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "storybook": {
+    "displayName": "Design kit",
+    "supportedFrameworks": [
+      "react",
+      "vue",
+      "svelte",
+      "angular",
+      "web-components"
+    ]
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "axe-core": "^4.14.1",
+    "typescript": "^5.9.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "esbuild": "^0.28.0",
+    "react": "^19.0.0",
+    "storybook": "^11.0.2"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0",
+    "storybook": "^10.0.0 || ^11.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/raaayaaa/storybook-design-kit.git",
+    "directory": "design-kit"
+  },
+  "homepage": "https://raaayaaa.github.io/storybook-design-kit/"
+}
