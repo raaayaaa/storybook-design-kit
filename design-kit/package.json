@@ -3,8 +3,8 @@
   "version": "0.4.0",
   "description": "A design kit for Storybook. One package, products you switch on one by one: Share, Review mode, Content, Screen size, Layout guides, Mode, Accessibility, Design check, Edit and Journeys.",
   "keywords": [
-    "storybook-addons",
     "storybook-addon",
+    "storybook-addons",
     "storybook",
     "design",
     "design-system",
@@ -17,7 +17,6 @@
   ],
   "license": "MIT",
   "author": "Raya Boustan",
-  "private": true,
   "type": "commonjs",
   "main": "./preset.js",
   "types": "./dist/index.d.ts",
