@@ -1,5 +1,5 @@
 // src/products/screen-sizes/manager.tsx
-import React9 from "react";
+import React10 from "react";
 import { addons as addons3, types as types3, useArgs, useChannel, useGlobals as useGlobals4, useParameter as useParameter2, useStorybookState as useStorybookState2 } from "storybook/manager-api";
 
 // src/kit-ui/background.ts
@@ -609,12 +609,12 @@ var STORYBOOK_VIEWPORTS = {
   desktop: { styles: { width: "1280px", height: "1024px" } }
 };
 var viewportSize = (globals, param) => {
-  const g = globals?.viewport;
-  const key = typeof g === "string" ? g : g?.value;
+  const g2 = globals?.viewport;
+  const key = typeof g2 === "string" ? g2 : g2?.value;
   const opt = key ? (param?.options ?? param?.viewports)?.[key] ?? STORYBOOK_VIEWPORTS[key] : void 0;
   const w = px(opt?.styles?.width), h = px(opt?.styles?.height);
   if (!w || !h) return null;
-  return typeof g === "object" && g?.isRotated ? { w: h, h: w } : { w, h };
+  return typeof g2 === "object" && g2?.isRotated ? { w: h, h: w } : { w, h };
 };
 
 // src/kit-ui/toolbar.tsx
@@ -713,8 +713,8 @@ var BoxButton = ({ tip, style, ...rest }) => {
 };
 var ToolbarIcon = ({ paths }) => /* @__PURE__ */ React5.createElement("svg", { viewBox: "0 0 24 24", width: 14, height: 14, fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", focusable: "false" }, paths.map((d) => /* @__PURE__ */ React5.createElement("path", { key: d, d })));
 var rightPlaces = () => {
-  const g = globalThis;
-  return g.__designKitRightPlaces ??= /* @__PURE__ */ new Set();
+  const g2 = globalThis;
+  return g2.__designKitRightPlaces ??= /* @__PURE__ */ new Set();
 };
 var addKitTool = (id, item) => {
   if (item.cluster === "right") rightPlaces().add(item.place ?? 0);
@@ -829,34 +829,34 @@ var STYLES = { phone: ["home", "gesture", "buttons"], tablet: ["home", "taskbar"
 var isSized = (state) => state.kind !== "off" && state.preset !== void 0;
 var pickOf = (value, allowed, fallback) => allowed.find((a) => a === value) ?? fallback;
 var readState = (globals) => {
-  const g = globals ?? {};
-  const kind = KINDS.find((k2) => k2 === g[G_SIZE]);
-  const frameValue = pickOf(g[G_FRAME], ["off", "on", "keyboard"], "off");
-  const common = { frame: frameValue !== "off", fullLength: frameValue === "off" && pickOf(g[G_LENGTH], ["full", "cropped"], "full") === "full", camera: pickOf(g[G_CAMERA], ["left", "right"], "left"), browserBar: pickOf(g[G_BAR], ["top", "bottom"], "top") };
-  const custom = g[G_SIZE] === "custom";
+  const g2 = globals ?? {};
+  const kind = KINDS.find((k2) => k2 === g2[G_SIZE]);
+  const frameValue = pickOf(g2[G_FRAME], ["off", "on", "keyboard"], "off");
+  const common = { frame: frameValue !== "off", fullLength: frameValue === "off" && pickOf(g2[G_LENGTH], ["full", "cropped"], "full") === "full", camera: pickOf(g2[G_CAMERA], ["left", "right"], "left"), browserBar: pickOf(g2[G_BAR], ["top", "bottom"], "top") };
+  const custom = g2[G_SIZE] === "custom";
   if (!kind && !custom) return { ...common, kind: "off", preset: void 0, custom: false, keyboard: false, landscape: false, platform: "web", style: "home" };
   if (custom) {
-    const preset2 = customPreset(g[G_W], g[G_H]);
-    return { ...common, ...sizedRest(g, preset2.kind, frameValue), kind: preset2.kind, preset: preset2, custom: true, landscape: preset2.w > preset2.h };
+    const preset2 = customPreset(g2[G_W], g2[G_H]);
+    return { ...common, ...sizedRest(g2, preset2.kind, frameValue), kind: preset2.kind, preset: preset2, custom: true, landscape: preset2.w > preset2.h };
   }
   const k = kind;
-  const picked = presetByKey(g[G_DEVICE]);
+  const picked = presetByKey(g2[G_DEVICE]);
   const preset = picked && picked.kind === k ? picked : defaultPreset(k);
-  const orientation = pickOf(g[G_ORIENTATION], ["auto", "portrait", "landscape"], "auto");
+  const orientation = pickOf(g2[G_ORIENTATION], ["auto", "portrait", "landscape"], "auto");
   return {
     ...common,
-    ...sizedRest(g, k, frameValue),
+    ...sizedRest(g2, k, frameValue),
     kind: k,
     preset,
     custom: false,
     landscape: orientation === "auto" ? preset.w > preset.h : orientation === "landscape"
   };
 };
-var sizedRest = (g, kind, frameValue) => ({
+var sizedRest = (g2, kind, frameValue) => ({
   keyboard: frameValue === "keyboard" && kind !== "desktop",
   // A desktop is always a web page.
-  platform: kind === "desktop" ? "web" : pickOf(g[G_PLATFORM], ["web", "native"], "web"),
-  style: pickOf(g[G_STYLE], STYLES[kind], STYLES[kind][0] ?? "home")
+  platform: kind === "desktop" ? "web" : pickOf(g2[G_PLATFORM], ["web", "native"], "web"),
+  style: pickOf(g2[G_STYLE], STYLES[kind], STYLES[kind][0] ?? "home")
 });
 var orientedSize = (preset, landscape) => {
   const long = Math.max(preset.w, preset.h);
@@ -1721,17 +1721,17 @@ var createOverlay = (hooks) => {
     grip.addEventListener("pointercancel", cancel);
   };
   const makeGrip = (axis) => {
-    const g = document.createElement("div");
-    g.setAttribute("data-grip", axis);
-    g.setAttribute("role", "slider");
-    g.setAttribute("aria-label", axis === "w" ? "Screen width" : "Screen height");
-    g.setAttribute("aria-valuemin", String(CUSTOM_MIN));
-    g.setAttribute("aria-valuemax", String(CUSTOM_MAX));
-    g.tabIndex = 0;
-    g.style.cursor = axis === "w" ? "ew-resize" : "ns-resize";
-    g.append(document.createElement("span"));
-    g.addEventListener("pointerdown", (ev) => drag(ev, g, axis));
-    g.addEventListener("keydown", (e) => {
+    const g2 = document.createElement("div");
+    g2.setAttribute("data-grip", axis);
+    g2.setAttribute("role", "slider");
+    g2.setAttribute("aria-label", axis === "w" ? "Screen width" : "Screen height");
+    g2.setAttribute("aria-valuemin", String(CUSTOM_MIN));
+    g2.setAttribute("aria-valuemax", String(CUSTOM_MAX));
+    g2.tabIndex = 0;
+    g2.style.cursor = axis === "w" ? "ew-resize" : "ns-resize";
+    g2.append(document.createElement("span"));
+    g2.addEventListener("pointerdown", (ev) => drag(ev, g2, axis));
+    g2.addEventListener("keydown", (e) => {
       const dir = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
       const st = shown?.state;
       if (!dir || !st || !isSized(st)) return;
@@ -1739,7 +1739,7 @@ var createOverlay = (hooks) => {
       const d = dir * (e.shiftKey ? 50 : 10);
       hooks.step({ w: axis === "w" ? clampCustom(st.preset.w + d) : st.preset.w, h: axis === "h" ? clampCustom(st.preset.h + d) : st.preset.h });
     });
-    return g;
+    return g2;
   };
   return {
     /** Draws the marks (only when they changed) and, at a custom size, places the grips. */
@@ -2119,20 +2119,40 @@ var createStage = (report) => {
 };
 
 // src/products/screen-sizes/tools.tsx
-import React8 from "react";
+import React9 from "react";
 import { useGlobals as useGlobals3 } from "storybook/manager-api";
+
+// src/kit-ui/map-zoom.ts
+import * as React8 from "react";
+var ASK = "design-kit:map-zoom";
+var SCALE = "design-kit:map-scale";
+var g = globalThis;
+var useMapScale = () => {
+  const [k, setK] = React8.useState(g.__designKitMapScale ?? null);
+  React8.useEffect(() => {
+    const on = () => setK(g.__designKitMapScale ?? null);
+    on();
+    window.addEventListener(SCALE, on);
+    return () => window.removeEventListener(SCALE, on);
+  }, []);
+  return k;
+};
+var askMap = (a) => !window.dispatchEvent(new CustomEvent(ASK, { detail: a, cancelable: true }));
+
+// src/products/screen-sizes/tools.tsx
 var ThreeSizesTool = () => {
   const [globals, updateGlobals] = useGlobals3();
   const on = threeIsOn(globals);
-  return /* @__PURE__ */ React8.createElement(ToolbarButton, { label: WORDS.toolbar.threeSizes, pressed: on, onClick: () => updateGlobals({ [G_THREE]: on ? "off" : "on" }) }, /* @__PURE__ */ React8.createElement(ToolbarIcon, { paths: KIT_ICONS.devices }));
+  return /* @__PURE__ */ React9.createElement(ToolbarButton, { label: WORDS.toolbar.threeSizes, pressed: on, onClick: () => updateGlobals({ [G_THREE]: on ? "off" : "on" }) }, /* @__PURE__ */ React9.createElement(ToolbarIcon, { paths: KIT_ICONS.devices }));
 };
 var ZoomTool = ({ stage }) => {
   const P = usePanel();
   const status = useStatus();
-  const [menu, setMenu] = React8.useState(null);
-  const group = React8.useRef(null);
-  const shown = status.active && !status.note;
-  React8.useEffect(() => {
+  const [menu, setMenu] = React9.useState(null);
+  const group = React9.useRef(null);
+  const map = useMapScale();
+  const shown = map !== null || status.active && !status.note;
+  React9.useEffect(() => {
     if (!shown) setMenu(null);
     if (!menu) return;
     const close = (e) => {
@@ -2151,10 +2171,10 @@ var ZoomTool = ({ stage }) => {
   }, [menu, shown]);
   if (!shown) return null;
   const rows = [
-    { label: WORDS.toolbar.fit, keys: "Shift+1", run: () => stage()?.fit() },
-    { label: WORDS.toolbar.actual, keys: "Shift+0", run: () => stage()?.actual() }
+    { label: WORDS.toolbar.fit, keys: "Shift+1", run: () => askMap({ kind: "fit" }) || stage()?.fit() },
+    { label: WORDS.toolbar.actual, keys: "Shift+0", run: () => askMap({ kind: "actual" }) || stage()?.actual() }
   ];
-  return /* @__PURE__ */ React8.createElement("span", { ref: group, style: { display: "inline-flex" } }, /* @__PURE__ */ React8.createElement(ToolbarBox, { label: WORDS.toolbar.zoom }, /* @__PURE__ */ React8.createElement(BoxButton, { tip: WORDS.toolbar.zoomOut, "aria-label": WORDS.toolbar.zoomOut, onClick: () => stage()?.zoomBy(1 / ZOOM_STEP) }, "\u2212"), /* @__PURE__ */ React8.createElement(
+  return /* @__PURE__ */ React9.createElement("span", { ref: group, style: { display: "inline-flex" } }, /* @__PURE__ */ React9.createElement(ToolbarBox, { label: WORDS.toolbar.zoom }, /* @__PURE__ */ React9.createElement(BoxButton, { tip: WORDS.toolbar.zoomOut, "aria-label": WORDS.toolbar.zoomOut, onClick: () => askMap({ factor: 1 / ZOOM_STEP }) || stage()?.zoomBy(1 / ZOOM_STEP) }, "\u2212"), /* @__PURE__ */ React9.createElement(
     BoxButton,
     {
       tip: WORDS.toolbar.zoom,
@@ -2168,15 +2188,15 @@ var ZoomTool = ({ stage }) => {
         setMenu({ x: Math.max(4, Math.min(r.left, window.innerWidth - 120)), y: r.bottom + 4 });
       }
     },
-    Math.round(status.scale * 100),
+    Math.round((map ?? status.scale) * 100),
     "%"
-  ), /* @__PURE__ */ React8.createElement(BoxButton, { tip: WORDS.toolbar.zoomIn, "aria-label": WORDS.toolbar.zoomIn, onClick: () => stage()?.zoomBy(ZOOM_STEP) }, "+"), menu ? /* @__PURE__ */ React8.createElement(
+  ), /* @__PURE__ */ React9.createElement(BoxButton, { tip: WORDS.toolbar.zoomIn, "aria-label": WORDS.toolbar.zoomIn, onClick: () => askMap({ factor: ZOOM_STEP }) || stage()?.zoomBy(ZOOM_STEP) }, "+"), menu ? /* @__PURE__ */ React9.createElement(
     "div",
     {
       role: "menu",
       style: { position: "fixed", left: menu.x, top: menu.y, zIndex: 1e5, minWidth: 110, padding: SPACE.tiny, borderRadius: CORNER.medium, background: P.card, border: `1px solid ${P.line}`, boxShadow: KIT.menuShadow }
     },
-    rows.map((r) => /* @__PURE__ */ React8.createElement(
+    rows.map((r) => /* @__PURE__ */ React9.createElement(
       BoxButton,
       {
         key: r.label,
@@ -2206,16 +2226,16 @@ var Stage = () => {
   const [args] = useArgs();
   const theme = useKitLook();
   const background = useBackground();
-  const [app, setApp] = React9.useState();
+  const [app, setApp] = React10.useState();
   const look = { ...onCanvas(theme, background), app };
   const status = useStatus();
   const { viewMode, storyId = "", index } = useStorybookState2();
   const prepared = Boolean(index?.[storyId]?.prepared);
   const viewport = useParameter2("viewport", void 0);
-  const stage = React9.useRef(void 0);
-  const [cssWidths, setCssWidths] = React9.useState([]);
-  const [page, setPage] = React9.useState({ story: "", h: 0 });
-  const story = React9.useRef(storyId);
+  const stage = React10.useRef(void 0);
+  const [cssWidths, setCssWidths] = React10.useState([]);
+  const [page, setPage] = React10.useState({ story: "", h: 0 });
+  const story = React10.useRef(storyId);
   story.current = storyId;
   const emit = useChannel({
     [EVT_CSS_WIDTHS]: (widths) => setCssWidths(Array.isArray(widths) ? widths : []),
@@ -2235,13 +2255,13 @@ var Stage = () => {
       }
     }
   });
-  React9.useEffect(() => onReload(addons3.getChannel(), () => stage.current?.fit()), []);
+  React10.useEffect(() => onReload(addons3.getChannel(), () => stage.current?.fit()), []);
   const state = readState(globals);
   const active = viewMode === "story";
-  React9.useEffect(() => {
+  React10.useEffect(() => {
     setStatus({ breakpoints: resolveBreakpoints({ option: pageConfig().breakpoints, detected: cssWidths }) });
   }, [cssWidths.join()]);
-  React9.useEffect(() => {
+  React10.useEffect(() => {
     stage.current ??= createStage((r) => setStatus(r));
     liveStage = stage.current;
     const three = threeIsOn(globals) ? { states: threeStates(globals), globals: frameGlobals(globals), args: new URL(window.location.href).searchParams.get("args") ?? "" } : null;
@@ -2258,7 +2278,7 @@ var Stage = () => {
       commit: (w, h) => updateGlobals({ [G_SIZE]: "custom", [G_W]: w, [G_H]: h })
     });
   }, [JSON.stringify(globals), JSON.stringify(args), JSON.stringify(look), active, storyId, status.breakpoints.list.join(), page]);
-  React9.useEffect(() => {
+  React10.useEffect(() => {
     const down = (e) => {
       if (!getStatus().active || isTyping(e.target)) return;
       const k = zoomKey(e);
@@ -2281,9 +2301,9 @@ var Stage = () => {
       window.removeEventListener("blur", blur);
     };
   }, []);
-  React9.useEffect(() => void emit(EVT_CAN_PAN, status.canPan && status.active), [status.canPan, status.active]);
-  React9.useEffect(() => stage.current?.preview(status.live), [status.live?.w, status.live?.h]);
-  React9.useEffect(
+  React10.useEffect(() => void emit(EVT_CAN_PAN, status.canPan && status.active), [status.canPan, status.active]);
+  React10.useEffect(() => stage.current?.preview(status.live), [status.live?.w, status.live?.h]);
+  React10.useEffect(
     () => () => {
       stage.current?.destroy();
       if (liveStage === stage.current) liveStage = void 0;
@@ -2291,9 +2311,9 @@ var Stage = () => {
     },
     []
   );
-  const adopted = React9.useRef(/(^|;)screenSize:/.test(new URL(window.location.href).searchParams.get("globals") ?? ""));
-  const resetTried = React9.useRef("");
-  React9.useEffect(() => {
+  const adopted = React10.useRef(/(^|;)screenSize:/.test(new URL(window.location.href).searchParams.get("globals") ?? ""));
+  const resetTried = React10.useRef("");
+  React10.useEffect(() => {
     if (state.kind === "off" || !hasStorybookViewport(globals)) return void (resetTried.current = "");
     if (!adopted.current) {
       if (!prepared) return;
@@ -2307,7 +2327,7 @@ var Stage = () => {
     updateGlobals({ viewport: { value: void 0, isRotated: false } });
   }, [state.kind, globals.viewport, prepared]);
   const payload = JSON.stringify(eventOf(active ? state : readState({})));
-  React9.useEffect(() => void emit(EVT_SCREEN_SIZE, JSON.parse(payload)), [payload]);
+  React10.useEffect(() => void emit(EVT_SCREEN_SIZE, JSON.parse(payload)), [payload]);
   return null;
 };
 var tidyToolbar = () => {
@@ -2318,12 +2338,12 @@ ${SELECTORS.background} { font-size: 0 !important; gap: 0 !important; }`;
 };
 addons3.register(ADDON_ID, () => {
   tidyToolbar();
-  addKitTool(`${ADDON_ID}/three`, { title: WORDS.toolbar.threeSizes, cluster: "view", place: PLACE.threeSizes, render: () => /* @__PURE__ */ React9.createElement(ThreeSizesTool, null) });
-  addKitTool(`${ADDON_ID}/zoom`, { title: WORDS.toolbar.zoom, cluster: "view", place: PLACE.zoom, render: () => /* @__PURE__ */ React9.createElement(ZoomTool, { stage: () => liveStage }) });
+  addKitTool(`${ADDON_ID}/three`, { title: WORDS.toolbar.threeSizes, cluster: "view", place: PLACE.threeSizes, render: () => /* @__PURE__ */ React10.createElement(ThreeSizesTool, null) });
+  addKitTool(`${ADDON_ID}/zoom`, { title: WORDS.toolbar.zoom, cluster: "view", place: PLACE.zoom, render: () => /* @__PURE__ */ React10.createElement(ZoomTool, { stage: () => liveStage }) });
   addons3.add(`${ADDON_ID}/stage`, {
     type: types3.PREVIEW,
     // A wrapper round the preview: draws nothing itself, hands the preview on as it came.
-    render: ({ children }) => /* @__PURE__ */ React9.createElement(React9.Fragment, null, /* @__PURE__ */ React9.createElement(Stage, null), children)
+    render: ({ children }) => /* @__PURE__ */ React10.createElement(React10.Fragment, null, /* @__PURE__ */ React10.createElement(Stage, null), children)
   });
-  addToTab("kit", { id: "screen-size", order: 10, render: () => /* @__PURE__ */ React9.createElement(Panel, null) });
+  addToTab("kit", { id: "screen-size", order: 10, render: () => /* @__PURE__ */ React10.createElement(Panel, null) });
 });

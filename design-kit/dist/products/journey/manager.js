@@ -1,5 +1,5 @@
 // src/products/journey/manager.tsx
-import React10, { useCallback as useCallback2, useEffect as useEffect4, useLayoutEffect as useLayoutEffect4, useMemo, useRef as useRef3, useState as useState6 } from "react";
+import React11, { useCallback as useCallback2, useEffect as useEffect5, useLayoutEffect as useLayoutEffect4, useMemo, useRef as useRef3, useState as useState7 } from "react";
 import { addons as addons4, types as types3, useChannel as useChannel3, useGlobals as useGlobals3, useParameter as useParameter2, useStorybookApi as useStorybookApi2, useStorybookState as useStorybookState2 } from "storybook/manager-api";
 import { FORCE_REMOUNT as FORCE_REMOUNT2 } from "storybook/internal/core-events";
 
@@ -666,8 +666,8 @@ var ToolbarButton = ({
 };
 var ToolbarIcon = ({ paths }) => /* @__PURE__ */ React5.createElement("svg", { viewBox: "0 0 24 24", width: 14, height: 14, fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", focusable: "false" }, paths.map((d) => /* @__PURE__ */ React5.createElement("path", { key: d, d })));
 var rightPlaces = () => {
-  const g = globalThis;
-  return g.__designKitRightPlaces ??= /* @__PURE__ */ new Set();
+  const g2 = globalThis;
+  return g2.__designKitRightPlaces ??= /* @__PURE__ */ new Set();
 };
 var addKitTool = (id, item) => {
   if (item.cluster === "right") rightPlaces().add(item.place ?? 0);
@@ -855,7 +855,7 @@ var normModel = (raw) => {
   }
   const out = {
     readiness: { level: null, items: [] },
-    groups: list(m.groups, "groups").filter(isObj).map((g) => ({ ...g, id: g.id == null ? void 0 : String(g.id), title: String(g.title ?? g.id ?? ""), journeys: list(g.journeys, "a group's journeys").map(String) })),
+    groups: list(m.groups, "groups").filter(isObj).map((g2) => ({ ...g2, id: g2.id == null ? void 0 : String(g2.id), title: String(g2.title ?? g2.id ?? ""), journeys: list(g2.journeys, "a group's journeys").map(String) })),
     journeys: [],
     pages: m.pages,
     links: list(m.links, "links"),
@@ -1098,12 +1098,12 @@ var STORYBOOK_VIEWPORTS = {
   desktop: { styles: { width: "1280px", height: "1024px" } }
 };
 var viewportSize = (globals, param) => {
-  const g = globals?.viewport;
-  const key = typeof g === "string" ? g : g?.value;
+  const g2 = globals?.viewport;
+  const key = typeof g2 === "string" ? g2 : g2?.value;
   const opt = key ? (param?.options ?? param?.viewports)?.[key] ?? STORYBOOK_VIEWPORTS[key] : void 0;
   const w = px(opt?.styles?.width), h = px(opt?.styles?.height);
   if (!w || !h) return null;
-  return typeof g === "object" && g?.isRotated ? { w: h, h: w } : { w, h };
+  return typeof g2 === "object" && g2?.isRotated ? { w: h, h: w } : { w, h };
 };
 
 // src/products/journey/map/screens.ts
@@ -1931,15 +1931,15 @@ var EditLayer = ({ edit, k, items, lines: lines2, capPx }) => {
       onKeyDown: (e) => edit.nudge(e, it),
       onFocus: () => edit.pick(it.key)
     }
-  )), edit.guides.map((g, i) => /* @__PURE__ */ React9.createElement(
+  )), edit.guides.map((g2, i) => /* @__PURE__ */ React9.createElement(
     "div",
     {
       key: `gd${i}`,
       "aria-hidden": "true",
-      className: `dkj-guide${g.dash ? " dash" : ""}`,
+      className: `dkj-guide${g2.dash ? " dash" : ""}`,
       style: {
-        ...g.axis === "x" ? { left: g.at - 0.5 / k, top: g.from, width: 1 / k, height: g.to - g.from } : { left: g.from, top: g.at - 0.5 / k, width: g.to - g.from, height: 1 / k },
-        ...g.dash ? { backgroundImage: `repeating-linear-gradient(${g.axis === "x" ? 180 : 90}deg, var(--b-main) 0 ${4 / k}px, transparent ${4 / k}px ${7 / k}px)` } : null
+        ...g2.axis === "x" ? { left: g2.at - 0.5 / k, top: g2.from, width: 1 / k, height: g2.to - g2.from } : { left: g2.from, top: g2.at - 0.5 / k, width: g2.to - g2.from, height: 1 / k },
+        ...g2.dash ? { backgroundImage: `repeating-linear-gradient(${g2.axis === "x" ? 180 : 90}deg, var(--b-main) 0 ${4 / k}px, transparent ${4 / k}px ${7 / k}px)` } : null
       }
     }
   )), ends.length ? /* @__PURE__ */ React9.createElement("svg", { "aria-hidden": "true", className: "dkj-ends" }, ends.map((p, i) => /* @__PURE__ */ React9.createElement("circle", { key: i, cx: p[0], cy: p[1], r: 4.5 / k, style: { strokeWidth: 2 / k } }))) : null, [selL, hotL].map(
@@ -2062,8 +2062,8 @@ var wayAround = (G, outs, ins, home) => {
     const go = (q, piece, isFlat, len) => {
       if ((isFlat ? G.noRow : G.noCol)[piece] || done[q * 2 + isFlat]) return;
       const tile = (isFlat ? G.rowIn : G.colIn)[piece];
-      const g = c.g + len * (tile >= 0 && !home.includes(tile) ? FOREIGN : 1) + (isFlat === flat ? 0 : TURN);
-      push({ f: g + left(q), g, s: q * 2 + isFlat, from: c });
+      const g2 = c.g + len * (tile >= 0 && !home.includes(tile) ? FOREIGN : 1) + (isFlat === flat ? 0 : TURN);
+      push({ f: g2 + left(q), g: g2, s: q * 2 + isFlat, from: c });
     };
     if (i + 1 < W) go(p + 1, p, 1, xs[i + 1] - xs[i]);
     if (i) go(p - 1, p - 1, 1, xs[i] - xs[i - 1]);
@@ -2470,9 +2470,9 @@ var draw = (model, J, names, measure, frameH, anchors, saved, frameW, extras) =>
     if (l.style === "br" || l.style === "sy") l.colour = colourIx++;
   }
   const gapNeed = /* @__PURE__ */ new Map();
-  const need = (g, w) => gapNeed.set(g, Math.max(gapNeed.get(g) ?? 0, w));
+  const need = (g2, w) => gapNeed.set(g2, Math.max(gapNeed.get(g2) ?? 0, w));
   const lanes = /* @__PURE__ */ new Map();
-  const lane = (g) => lanes.set(g, (lanes.get(g) ?? 0) + 1);
+  const lane = (g2) => lanes.set(g2, (lanes.get(g2) ?? 0) + 1);
   for (const l of lines2) {
     const fc = nodes.get(l.from).col, tc = nodes.get(l.target).col;
     if (l.level !== "everywhere" && Math.abs(tc - fc) === 1) {
@@ -2484,7 +2484,7 @@ var draw = (model, J, names, measure, frameH, anchors, saved, frameW, extras) =>
     }
   }
   const lastCols = new Set((J.stages ?? []).map((s) => Math.max(...s.pages.map((id) => nodes.get(id)?.col ?? 0))));
-  const gapW = (g) => (lastCols.has(g) ? 2 * STAGE_PAD + 20 : 0) + Math.max(GAP_MIN, Math.min(GAP_MAX, Math.max(gapNeed.get(g) ?? 0, 2 * ROOM + 30 + (lanes.get(g) ?? 0) * LANE)));
+  const gapW = (g2) => (lastCols.has(g2) ? 2 * STAGE_PAD + 20 : 0) + Math.max(GAP_MIN, Math.min(GAP_MAX, Math.max(gapNeed.get(g2) ?? 0, 2 * ROOM + 30 + (lanes.get(g2) ?? 0) * LANE)));
   const colW = Array.from({ length: jumpCol + 1 }, () => frameW);
   for (const n of nodes.values()) colW[n.col] = Math.max(colW[n.col], n.x + n.w);
   const colX = [LEFT];
@@ -2496,13 +2496,13 @@ var draw = (model, J, names, measure, frameH, anchors, saved, frameW, extras) =>
   if (tiled) {
     J.stages.forEach((s, i) => s.pages.forEach((id) => group.set(id, i)));
     for (const n of nodes.values()) {
-      const g = n.kind === "jump" ? J.stages.length : group.get(n.of ?? n.id);
-      group.set(n.id, g);
-      colGroup[n.col] = g;
+      const g2 = n.kind === "jump" ? J.stages.length : group.get(n.of ?? n.id);
+      group.set(n.id, g2);
+      colGroup[n.col] = g2;
     }
   }
-  for (const g of new Set([...nodes.values()].map((n) => group.get(n.id)))) {
-    const own = [...nodes.values()].filter((n) => group.get(n.id) === g);
+  for (const g2 of new Set([...nodes.values()].map((n) => group.get(n.id)))) {
+    const own = [...nodes.values()].filter((n) => group.get(n.id) === g2);
     const right = spread2(own, extras);
     for (const c of new Set(own.map((n) => n.col))) {
       const end = colX[c] + colW[c];
@@ -2525,18 +2525,18 @@ var draw = (model, J, names, measure, frameH, anchors, saved, frameW, extras) =>
   const withRoom = (b, i) => ({ ...b, y: b.y - roomOf(above[i]), h: b.h + roomOf(above[i]) });
   if (tiled) {
     const ids = [...new Set(group.values())].sort((a, b) => a - b);
-    for (const [id, g] of group) group.set(id, ids.indexOf(g));
-    colGroup.forEach((g, c) => colGroup[c] = ids.indexOf(g));
+    for (const [id, g2] of group) group.set(id, ids.indexOf(g2));
+    colGroup.forEach((g2, c) => colGroup[c] = ids.indexOf(g2));
     const passing = /* @__PURE__ */ new Map();
     ids.forEach((_, i) => above[i] = { base: 0, every: 0 });
     for (const l of lines2) {
-      const f = nodes.get(l.from), t = nodes.get(l.target), g = group.get(f.id);
+      const f = nodes.get(l.from), t = nodes.get(l.target), g2 = group.get(f.id);
       const every = l.level === "everywhere";
-      if (g !== group.get(t.id) || f === t || !every && Math.abs(f.col - t.col) < 2) continue;
+      if (g2 !== group.get(t.id) || f === t || !every && Math.abs(f.col - t.col) < 2) continue;
       for (let c = Math.min(f.col, t.col) - 1; c <= Math.max(f.col, t.col); c++) {
-        const key = `${g}|${every ? f.id : ""}|${c}`, n = (passing.get(key) ?? 0) + 1;
+        const key = `${g2}|${every ? f.id : ""}|${c}`, n = (passing.get(key) ?? 0) + 1;
         passing.set(key, n);
-        above[g][every ? "every" : "base"] = Math.max(above[g][every ? "every" : "base"], n);
+        above[g2][every ? "every" : "base"] = Math.max(above[g2][every ? "every" : "base"], n);
       }
     }
     const boxes2 = blocks(), room = above.map(roomOf);
@@ -2552,7 +2552,7 @@ var draw = (model, J, names, measure, frameH, anchors, saved, frameW, extras) =>
       n.x += move[group.get(n.id)].x;
       n.y += move[group.get(n.id)].y;
     }
-    colGroup.forEach((g, c) => colX[c] = colX[c] + move[g].x);
+    colGroup.forEach((g2, c) => colX[c] = colX[c] + move[g2].x);
   }
   const used = /* @__PURE__ */ new Map();
   for (const n of nodes.values()) {
@@ -2598,7 +2598,7 @@ var draw = (model, J, names, measure, frameH, anchors, saved, frameW, extras) =>
       n.x += by[group.get(n.id)].x;
       n.y += by[group.get(n.id)].y;
     }
-    colGroup.forEach((g, c) => colX[c] = colX[c] + by[g].x);
+    colGroup.forEach((g2, c) => colX[c] = colX[c] + by[g2].x);
   }
   for (const n of nodes.values()) {
     if (n.kind === "jump" || !n.cap || n.card) continue;
@@ -2633,8 +2633,8 @@ var draw = (model, J, names, measure, frameH, anchors, saved, frameW, extras) =>
   }
   const L = { J, nodes, lines: lines2, caps, stages, colX, top, title: { x: 0, y: 0, w: 0, h: 0, text: "", sub: "" }, stale: 0 };
   const inCol = (c) => all.filter((n) => n.col === c);
-  const gapL = moves ? (g) => g < 0 ? Math.min(...all.map((n) => n.x)) - LEFT : Math.max(colX[g] + colW[g], ...inCol(g).map((n) => n.x + n.w)) : (g) => g < 0 ? colX[0] - LEFT : colX[g] + colW[g];
-  const gapR = moves ? (g) => g < 0 ? Math.min(...all.map((n) => n.x)) : Math.min(...inCol(g + 1).map((n) => n.x), colX[g + 1] ?? Infinity) : (g) => g < 0 ? colX[0] : colX[g + 1];
+  const gapL = moves ? (g2) => g2 < 0 ? Math.min(...all.map((n) => n.x)) - LEFT : Math.max(colX[g2] + colW[g2], ...inCol(g2).map((n) => n.x + n.w)) : (g2) => g2 < 0 ? colX[0] - LEFT : colX[g2] + colW[g2];
+  const gapR = moves ? (g2) => g2 < 0 ? Math.min(...all.map((n) => n.x)) : Math.min(...inCol(g2 + 1).map((n) => n.x), colX[g2 + 1] ?? Infinity) : (g2) => g2 < 0 ? colX[0] : colX[g2 + 1];
   const boxes = tiled ? blocks() : [];
   const tops = boxes.map((b, i) => ({ y: b.y, every: b.y - 34 - above[i].base * BAND - 8 }));
   const full = boxes.map(withRoom);
@@ -2661,7 +2661,7 @@ var draw = (model, J, names, measure, frameH, anchors, saved, frameW, extras) =>
   return L;
 };
 var route = (L, gapL, gapR, moved, tiles) => {
-  const edge = (g) => !!tiles && tiles.ofCol(g) !== tiles.ofCol(g + 1);
+  const edge = (g2) => !!tiles && tiles.ofCol(g2) !== tiles.ofCol(g2 + 1);
   const EDGE = STAGE_PAD + TILE_GAP / 2;
   const H = [];
   const V = [];
@@ -2704,8 +2704,8 @@ var route = (L, gapL, gapR, moved, tiles) => {
     for (const y of around(lo, hi, pref)) if (pFree(me, n, side, y) && hFree(me, y, xa, stub)) return y;
     return null;
   };
-  const laneX = (me, g, fromLeft, y0, y1) => {
-    const l = (edge(g) && !fromLeft ? gapR(g) - EDGE : gapL(g)) + ROOM, r = (edge(g) && fromLeft ? gapL(g) + EDGE : gapR(g)) - ROOM;
+  const laneX = (me, g2, fromLeft, y0, y1) => {
+    const l = (edge(g2) && !fromLeft ? gapR(g2) - EDGE : gapL(g2)) + ROOM, r = (edge(g2) && fromLeft ? gapL(g2) + EDGE : gapR(g2)) - ROOM;
     for (let k = 0; k < 40; k++) {
       const x = fromLeft ? l + k * LANE : r - k * LANE;
       if (x < l - 0.5 || x > r + 0.5) break;
@@ -2739,7 +2739,7 @@ var route = (L, gapL, gapR, moved, tiles) => {
     }
     const same = !tiles || tiles.of(f.id) === tiles.of(t.id);
     if (!pts && same && me.cls === "base" && Math.abs(dc) === 1) {
-      const fs = dc > 0 ? "r" : "l", ts = dc > 0 ? "l" : "r", g = Math.min(f.col, t.col);
+      const fs = dc > 0 ? "r" : "l", ts = dc > 0 ? "l" : "r", g2 = Math.min(f.col, t.col);
       const xa = sideX(f, fs), xb = sideX(t, ts);
       const [flo, fhi] = range(f), [tlo, thi] = range(t);
       const lo = Math.max(flo, tlo), hi = Math.min(fhi, thi);
@@ -2756,8 +2756,8 @@ var route = (L, gapL, gapR, moved, tiles) => {
       if (!pts) {
         const nearL = dc > 0;
         for (let k = 0; k < 30 && !pts; k++) {
-          const x = nearL ? gapL(g) + ROOM + k * LANE : gapR(g) - ROOM - k * LANE;
-          if (x < gapL(g) + ROOM / 2 || x > gapR(g) - ROOM / 2) break;
+          const x = nearL ? gapL(g2) + ROOM + k * LANE : gapR(g2) - ROOM - k * LANE;
+          if (x < gapL(g2) + ROOM / 2 || x > gapR(g2) - ROOM / 2) break;
           const y02 = portY(me, f, fs, srcY ?? f.y + f.h * 0.55, x);
           const y1 = tr ? tr.y : portY(me, t, ts, t.y + t.h * 0.55, x);
           if (y02 == null || y1 == null || !vFree(me, x, y02, y1) || !hFree(me, y1, x, xb)) continue;
@@ -2769,10 +2769,10 @@ var route = (L, gapL, gapR, moved, tiles) => {
       }
     }
     if (!pts && same && me.cls === "base" && dc === 0) {
-      const g = f.col;
-      const y02 = portY(me, f, "r", srcY ?? f.y + f.h * 0.5, gapL(g) + ROOM);
-      const y1 = portY(me, t, "r", t.y + t.h * 0.5, gapL(g) + ROOM);
-      const x = y02 != null && y1 != null ? laneX(me, g, true, y02, y1) : null;
+      const g2 = f.col;
+      const y02 = portY(me, f, "r", srcY ?? f.y + f.h * 0.5, gapL(g2) + ROOM);
+      const y1 = portY(me, t, "r", t.y + t.h * 0.5, gapL(g2) + ROOM);
+      const x = y02 != null && y1 != null ? laneX(me, g2, true, y02, y1) : null;
       if (x != null && y02 != null && y1 != null) {
         pts = [{ x: f.x + f.w, y: y02 }, { x, y: y02 }, { x, y: y1 }, { x: t.x + t.w, y: y1 }];
         addP(me, f, "r", y02);
@@ -3014,6 +3014,24 @@ var copyText = async (text) => {
   }
 };
 
+// src/kit-ui/map-zoom.ts
+import * as React10 from "react";
+var ASK = "design-kit:map-zoom";
+var SCALE = "design-kit:map-scale";
+var g = globalThis;
+var sayMapScale = (k) => {
+  g.__designKitMapScale = k;
+  window.dispatchEvent(new Event(SCALE));
+};
+var onMapAsk = (run) => {
+  const on = (e) => {
+    e.preventDefault();
+    run(e.detail);
+  };
+  window.addEventListener(ASK, on);
+  return () => window.removeEventListener(ASK, on);
+};
+
 // src/products/journey/manager.tsx
 var EVT_SCREEN_SIZE = `${"storybook-design-kit"}/screen-size`;
 var ADDON_ID = `${"storybook-design-kit"}/journey`;
@@ -3205,7 +3223,7 @@ var MAP_CSS = `
 var slugOf = (t) => t.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").replace(/^-|-$/g, "").slice(0, 60).replace(/-$/, "");
 var SKEL = "color-mix(in srgb, var(--b-quiet) 20%, var(--b-frame))";
 var bar = (w, h, r) => ({ width: w, height: h, borderRadius: r ?? h / 2, background: SKEL, flex: "none" });
-var Skeleton = ({ name, w, size }) => /* @__PURE__ */ React10.createElement("div", { "aria-hidden": "true", className: "skel", style: { width: size.w, height: size.h, transform: `scale(${w / size.w})`, border: `3px solid ${SKEL}` } }, /* @__PURE__ */ React10.createElement("div", { style: { display: "flex", justifyContent: "space-between" } }, /* @__PURE__ */ React10.createElement("span", { style: bar(70, 14) }), /* @__PURE__ */ React10.createElement("span", { style: bar(90, 14) })), /* @__PURE__ */ React10.createElement("div", { style: { display: "flex", alignItems: "center", gap: SPACE.large, marginTop: SPACE.row } }, /* @__PURE__ */ React10.createElement("span", { style: bar(44, 44) }), /* @__PURE__ */ React10.createElement("span", { style: bar("55%", 26) })), /* @__PURE__ */ React10.createElement("span", { style: bar("100%", 150, 20) }), /* @__PURE__ */ React10.createElement("span", { style: bar("85%", 18) }), /* @__PURE__ */ React10.createElement("span", { style: bar("70%", 18) }), /* @__PURE__ */ React10.createElement("span", { style: bar("100%", 110, 20) }), /* @__PURE__ */ React10.createElement("span", { style: bar("60%", 18) }), /* @__PURE__ */ React10.createElement("span", { className: "nm" }, name));
+var Skeleton = ({ name, w, size }) => /* @__PURE__ */ React11.createElement("div", { "aria-hidden": "true", className: "skel", style: { width: size.w, height: size.h, transform: `scale(${w / size.w})`, border: `3px solid ${SKEL}` } }, /* @__PURE__ */ React11.createElement("div", { style: { display: "flex", justifyContent: "space-between" } }, /* @__PURE__ */ React11.createElement("span", { style: bar(70, 14) }), /* @__PURE__ */ React11.createElement("span", { style: bar(90, 14) })), /* @__PURE__ */ React11.createElement("div", { style: { display: "flex", alignItems: "center", gap: SPACE.large, marginTop: SPACE.row } }, /* @__PURE__ */ React11.createElement("span", { style: bar(44, 44) }), /* @__PURE__ */ React11.createElement("span", { style: bar("55%", 26) })), /* @__PURE__ */ React11.createElement("span", { style: bar("100%", 150, 20) }), /* @__PURE__ */ React11.createElement("span", { style: bar("85%", 18) }), /* @__PURE__ */ React11.createElement("span", { style: bar("70%", 18) }), /* @__PURE__ */ React11.createElement("span", { style: bar("100%", 110, 20) }), /* @__PURE__ */ React11.createElement("span", { style: bar("60%", 18) }), /* @__PURE__ */ React11.createElement("span", { className: "nm" }, name));
 var JourneyMap = ({
   measure,
   L,
@@ -3227,17 +3245,17 @@ var JourneyMap = ({
   const vp = useRef3(null);
   const P = useCanvasPanel();
   const board = useMemo(() => boardVars(P), [P]);
-  const [view, setView] = useState6({ k: 1, x: 40, y: 40 });
-  const [anim, setAnim] = useState6(false);
-  const [hoverFrame, setHoverFrame] = useState6(null);
-  const [hoverLine, setHoverLine] = useState6(null);
+  const [view, setView] = useState7({ k: 1, x: 40, y: 40 });
+  const [anim, setAnim] = useState7(false);
+  const [hoverFrame, setHoverFrame] = useState7(null);
+  const [hoverLine, setHoverLine] = useState7(null);
   const tip = useRef3(null);
-  const [marked, setMarked] = useState6(null);
+  const [marked, setMarked] = useState7(null);
   const before = useRef3(null);
   const atEnd = useRef3(null);
   const timer = useRef3(0);
   const drag = useRef3(null);
-  const [panning, setPanning] = useState6(false);
+  const [panning, setPanning] = useState7(false);
   const k = view.k;
   const band = bandOf(k);
   const frames2 = useMemo(() => {
@@ -3272,10 +3290,10 @@ var JourneyMap = ({
     }
     return JSON.stringify(at2);
   }, [L, pictures.all, storyOfFrame, size.w, size.h, globals]);
-  useEffect4(() => {
+  useEffect5(() => {
     onAnchors?.({ at: JSON.parse(anchorKey), screenW: size.w });
   }, [anchorKey, size.w]);
-  const [hoverSrc, setHoverSrc] = useState6(null);
+  const [hoverSrc, setHoverSrc] = useState7(null);
   const sources = useMemo(() => {
     const m = /* @__PURE__ */ new Map();
     for (const l of L.lines) {
@@ -3288,8 +3306,8 @@ var JourneyMap = ({
     return [...m.entries()];
   }, [L]);
   const limit = useLiveLimit();
-  const [live, setLive] = useState6(() => /* @__PURE__ */ new Set());
-  useEffect4(() => {
+  const [live, setLive] = useState7(() => /* @__PURE__ */ new Set());
+  useEffect5(() => {
     const t = setTimeout(() => {
       if (k < (pictures.noBrowser ? LIVE_K_NO_PICTURES : LIVE_K)) return setLive((s) => s.size ? /* @__PURE__ */ new Set() : s);
       const m = middle();
@@ -3298,14 +3316,14 @@ var JourneyMap = ({
     }, 250);
     return () => clearTimeout(t);
   }, [view, frames2, limit, pictures.noBrowser]);
-  const [loaded2, setLoaded] = useState6(() => /* @__PURE__ */ new Set());
+  const [loaded2, setLoaded] = useState7(() => /* @__PURE__ */ new Set());
   const nameOf = (id) => L.nodes.get(id)?.cap?.name ?? id;
   const screenOf = (id, story, w) => {
     if (!story) return null;
     const pic = pictures.pic(story);
     const isLive = live.has(id);
     const ready = isLive && loaded2.has(id);
-    return /* @__PURE__ */ React10.createElement(React10.Fragment, null, !pic?.img && !ready ? /* @__PURE__ */ React10.createElement(Skeleton, { name: nameOf(id), w, size }) : null, pic?.img ? /* @__PURE__ */ React10.createElement("img", { className: "pic", src: pic.img, alt: "", draggable: false, style: { opacity: ready ? 0 : 1 } }) : null, isLive ? /* @__PURE__ */ React10.createElement(
+    return /* @__PURE__ */ React11.createElement(React11.Fragment, null, !pic?.img && !ready ? /* @__PURE__ */ React11.createElement(Skeleton, { name: nameOf(id), w, size }) : null, pic?.img ? /* @__PURE__ */ React11.createElement("img", { className: "pic", src: pic.img, alt: "", draggable: false, style: { opacity: ready ? 0 : 1 } }) : null, isLive ? /* @__PURE__ */ React11.createElement(
       "iframe",
       {
         className: "live",
@@ -3325,9 +3343,9 @@ var JourneyMap = ({
         },
         style: { width: size.w, height: size.h, transform: `scale(${w / size.w})`, opacity: ready ? 1 : 0 }
       }
-    ) : null, pic?.img && (pic.stale || pic.taking) && !ready ? /* @__PURE__ */ React10.createElement("span", { className: "upd" }, "Updating\u2026") : null);
+    ) : null, pic?.img && (pic.stale || pic.taking) && !ready ? /* @__PURE__ */ React11.createElement("span", { className: "upd" }, "Updating\u2026") : null);
   };
-  useEffect4(() => {
+  useEffect5(() => {
     if (!loaded2.size) return;
     const t = setInterval(() => {
       const gone = Array.from(vp.current?.querySelectorAll(".dkj-fr iframe.live") ?? []).filter((f) => {
@@ -3340,7 +3358,7 @@ var JourneyMap = ({
     }, 1e3);
     return () => clearInterval(t);
   }, [loaded2]);
-  useEffect4(() => {
+  useEffect5(() => {
     setLoaded((s) => Array.from(s).every((id) => live.has(id)) ? s : new Set(Array.from(s).filter((id) => live.has(id))));
   }, [live]);
   const go = useCallback2((v, animate) => {
@@ -3403,7 +3421,7 @@ var JourneyMap = ({
   };
   const lastFrame = useRef3(null);
   const storyOfNode = (id) => frames2.find((x) => x.id === id)?.story;
-  const [copied, setCopied] = useState6(null);
+  const [copied, setCopied] = useState7(null);
   const copySpot = async (id, label) => {
     const q = new URLSearchParams(window.location.search);
     q.set("spot", spots[id] ?? "");
@@ -3422,7 +3440,7 @@ var JourneyMap = ({
       setAnim(false);
     } else fit(false, false);
   }, [fit, target]);
-  useEffect4(() => {
+  useEffect5(() => {
     const el = vp.current;
     if (!el) return;
     const mark = () => touched.current = true;
@@ -3433,7 +3451,7 @@ var JourneyMap = ({
       el.removeEventListener("wheel", mark);
     };
   }, []);
-  useEffect4(() => {
+  useEffect5(() => {
     const el = vp.current;
     if (!el) return;
     const wheel = (e) => {
@@ -3451,7 +3469,7 @@ var JourneyMap = ({
     el.addEventListener("wheel", wheel, { passive: false });
     return () => el.removeEventListener("wheel", wheel);
   }, []);
-  useEffect4(() => {
+  useEffect5(() => {
     if (!edit.editing || !L.nodes.size) return;
     const top = view.y + (bounds(L, false).y - 30) * k;
     if (top < EDIT_ROW_PX) go({ ...view, y: view.y + EDIT_ROW_PX - top }, true);
@@ -3463,7 +3481,7 @@ var JourneyMap = ({
     setLit(null);
     setMarked(null);
   }, [go, setLit]);
-  useEffect4(() => {
+  useEffect5(() => {
     const key = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "Escape") letGo();
@@ -3480,6 +3498,36 @@ var JourneyMap = ({
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, [letGo]);
+  const viewNow = useRef3(view);
+  viewNow.current = view;
+  useEffect5(() => sayMapScale(view.k), [view.k]);
+  useEffect5(() => () => sayMapScale(null), []);
+  useEffect5(
+    () => onMapAsk((a) => {
+      const el = vp.current;
+      if (!el) return;
+      touched.current = true;
+      if ("kind" in a && a.kind === "fit") return fit(true, true);
+      const v = viewNow.current;
+      const z = clampK("factor" in a ? v.k * a.factor : 1), cx = el.clientWidth / 2, cy = el.clientHeight / 2;
+      go({ k: z, x: cx - (cx - v.x) / v.k * z, y: cy - (cy - v.y) / v.k * z }, true);
+    }),
+    [fit, go]
+  );
+  const touches = useRef3(/* @__PURE__ */ new Map());
+  const pinch = useRef3(null);
+  const spread3 = () => {
+    const [a, b] = [...touches.current.values()];
+    return a && b ? Math.hypot(a.x - b.x, a.y - b.y) || 1 : 1;
+  };
+  const letGoTouch = (id) => {
+    touches.current.delete(id);
+    if (!pinch.current) return false;
+    if (touches.current.size < 2) pinch.current = null;
+    drag.current = null;
+    setPanning(false);
+    return true;
+  };
   const editKey = (id) => edit.editing ? L.lines.find((l) => l.id === id)?.key : void 0;
   const enterLine = (id) => {
     if (band === "far" && !edit.editing) return;
@@ -3493,7 +3541,7 @@ var JourneyMap = ({
     setHoverLine((h) => h === id ? null : h);
     timer.current = window.setTimeout(() => setHoverFrame(null), 350);
   };
-  const [actsFor, setActsFor] = useState6(null);
+  const [actsFor, setActsFor] = useState7(null);
   const enterFrame = (id, screen) => {
     window.clearTimeout(timer.current);
     setHoverFrame(id);
@@ -3576,13 +3624,13 @@ var JourneyMap = ({
       const room = f.w * k;
       const titleRoom = room - (acts ? ACTS_PX : 0);
       const cut = textPx(name) + noteW > titleRoom;
-      const title = /* @__PURE__ */ React10.createElement("span", { className: "t", style: { maxWidth: Math.max(40, titleRoom - noteW) / k } }, name);
+      const title = /* @__PURE__ */ React11.createElement("span", { className: "t", style: { maxWidth: Math.max(40, titleRoom - noteW) / k } }, name);
       const behind = [...new Set(marks.flatMap((m) => [m.text, ...m.title.split("\n")]).filter(Boolean))];
-      const noteTip = marks.length ? /* @__PURE__ */ React10.createElement(ListTip, { lines: behind }, /* @__PURE__ */ React10.createElement("span", { className: "q", "data-no-pan": "" }, note || /* @__PURE__ */ React10.createElement(KitIcon, { name: "stickyNote", size: f.card ? 13 : 13 / k }))) : null;
+      const noteTip = marks.length ? /* @__PURE__ */ React11.createElement(ListTip, { lines: behind }, /* @__PURE__ */ React11.createElement("span", { className: "q", "data-no-pan": "" }, note || /* @__PURE__ */ React11.createElement(KitIcon, { name: "stickyNote", size: f.card ? 13 : 13 / k }))) : null;
       const nameFits = band !== "far" && room >= NAME_PX;
       const look = f.card ? cardLook(f.card) : void 0;
       items.push(
-        /* @__PURE__ */ React10.createElement(
+        /* @__PURE__ */ React11.createElement(
           "div",
           {
             key: "fr" + f.id,
@@ -3600,13 +3648,13 @@ var JourneyMap = ({
             onFocus: () => enterFrame(p.id, f.id),
             style: { left: f.x, top: f.y, width: f.w, height: f.h, boxShadow: halo(ring.get(f.id)), borderRadius: st ? CORNER.card : CORNER.frame, ...look && !opens ? { "--tint": look[1] } : {} }
           },
-          f.card ? /* @__PURE__ */ React10.createElement("span", null, f.card) : null,
-          opens ? /* @__PURE__ */ React10.createElement("button", { type: "button", className: "go", "data-no-pan": "", onClick: () => openStory(opens) }, f.blank?.title) : /* @__PURE__ */ React10.createElement("b", null, f.blank?.title),
-          look ? /* @__PURE__ */ React10.createElement("span", { className: "chip" }, /* @__PURE__ */ React10.createElement(KitIcon, { name: opens ? "arrowUpRight" : look[0], size: 18 })) : null,
-          f.card ? noteTip : f.blank?.sub ? /* @__PURE__ */ React10.createElement("span", null, f.blank.sub) : null,
+          f.card ? /* @__PURE__ */ React11.createElement("span", null, f.card) : null,
+          opens ? /* @__PURE__ */ React11.createElement("button", { type: "button", className: "go", "data-no-pan": "", onClick: () => openStory(opens) }, f.blank?.title) : /* @__PURE__ */ React11.createElement("b", null, f.blank?.title),
+          look ? /* @__PURE__ */ React11.createElement("span", { className: "chip" }, /* @__PURE__ */ React11.createElement(KitIcon, { name: opens ? "arrowUpRight" : look[0], size: 18 })) : null,
+          f.card ? noteTip : f.blank?.sub ? /* @__PURE__ */ React11.createElement("span", null, f.blank.sub) : null,
           screenOf(f.id, story, f.w)
         ),
-        /* @__PURE__ */ React10.createElement(
+        /* @__PURE__ */ React11.createElement(
           "div",
           {
             key: "cap" + f.id,
@@ -3615,10 +3663,10 @@ var JourneyMap = ({
             onPointerLeave: () => leaveFrame(p.id),
             style: { left: f.x, top: `calc(${f.y}px - var(--cap-off))`, opacity: nameFits && !f.card ? 1 : 0, pointerEvents: nameFits && !f.card ? void 0 : "none" }
           },
-          cut ? /* @__PURE__ */ React10.createElement(Tip, { text: name }, title) : title,
+          cut ? /* @__PURE__ */ React11.createElement(Tip, { text: name }, title) : title,
           noteTip
         ),
-        issueCount && story ? /* @__PURE__ */ React10.createElement(ListTip, { key: "issues" + f.id, lines: issues }, /* @__PURE__ */ React10.createElement(
+        issueCount && story ? /* @__PURE__ */ React11.createElement(ListTip, { key: "issues" + f.id, lines: issues }, /* @__PURE__ */ React11.createElement(
           "button",
           {
             type: "button",
@@ -3629,7 +3677,7 @@ var JourneyMap = ({
           },
           issueCount
         )) : null,
-        acts ? /* @__PURE__ */ React10.createElement(
+        acts ? /* @__PURE__ */ React11.createElement(
           "div",
           {
             key: "acts" + f.id,
@@ -3640,15 +3688,15 @@ var JourneyMap = ({
             onFocus: () => enterFrame(p.id, f.id),
             style: { left: f.x + f.w, top: Math.max(f.y - 2 / k, (72 - view.y) / k), transform: `translate(-100%, -100%) scale(${1 / k})`, transformOrigin: "100% 100%" }
           },
-          spots[f.id] ? /* @__PURE__ */ React10.createElement(IconButton, { icon: copied === f.id ? "check" : "bot", tip: copied === f.id ? "Copied" : "Link for my agent", onClick: () => void copySpot(f.id, label) }) : null,
-          /* @__PURE__ */ React10.createElement(IconButton, { icon: "arrowUpRight", tip: "Open", onClick: () => openStory(acts) })
+          spots[f.id] ? /* @__PURE__ */ React11.createElement(IconButton, { icon: copied === f.id ? "check" : "bot", tip: copied === f.id ? "Copied" : "Link for my agent", onClick: () => void copySpot(f.id, label) }) : null,
+          /* @__PURE__ */ React11.createElement(IconButton, { icon: "arrowUpRight", tip: "Open", onClick: () => openStory(acts) })
         ) : null
       );
     }
     for (const l of L.lines.filter((x) => x.from === p.id)) {
       const c = colourOf(l);
       const lab = on(l.id) || band === "near" && visible(l) && !light(l);
-      const pill = /* @__PURE__ */ React10.createElement(
+      const pill = /* @__PURE__ */ React11.createElement(
         "button",
         {
           key: "lab" + l.id,
@@ -3677,15 +3725,15 @@ var JourneyMap = ({
         },
         wordsOf(l)
       );
-      items.push(isCut(wordsOf(l), measure) ? /* @__PURE__ */ React10.createElement(Tip, { key: "lab" + l.id, text: wordsOf(l) }, pill) : pill);
+      items.push(isCut(wordsOf(l), measure) ? /* @__PURE__ */ React11.createElement(Tip, { key: "lab" + l.id, text: wordsOf(l) }, pill) : pill);
     }
-    groups.push(/* @__PURE__ */ React10.createElement(React10.Fragment, { key: p.id }, items));
+    groups.push(/* @__PURE__ */ React11.createElement(React11.Fragment, { key: p.id }, items));
   }
   const cards = [...L.nodes.values()].filter((n) => n.kind === "jump").map((n) => {
     const title = names.journey(n.to);
     const nameFits = textPx(title) + 24 <= n.w * k;
     if (band === "far" && !nameFits) return null;
-    return /* @__PURE__ */ React10.createElement(
+    return /* @__PURE__ */ React11.createElement(
       "button",
       {
         key: n.id,
@@ -3699,9 +3747,9 @@ var JourneyMap = ({
         },
         style: { left: n.x, top: n.y, width: n.w, height: n.h, boxShadow: halo(ring.get(n.id)) }
       },
-      /* @__PURE__ */ React10.createElement("span", { className: "h" }, title),
-      nameFits && textPx("Another journey") + 24 <= n.w * k ? /* @__PURE__ */ React10.createElement("span", { className: "p" }, "Another journey") : null,
-      nameFits && band !== "far" ? /* @__PURE__ */ React10.createElement("span", { className: "go" }, "Open map \u203A") : null
+      /* @__PURE__ */ React11.createElement("span", { className: "h" }, title),
+      nameFits && textPx("Another journey") + 24 <= n.w * k ? /* @__PURE__ */ React11.createElement("span", { className: "p" }, "Another journey") : null,
+      nameFits && band !== "far" ? /* @__PURE__ */ React11.createElement("span", { className: "go" }, "Open map \u203A") : null
     );
   });
   const editItems = !edit.editing ? [] : [
@@ -3723,7 +3771,7 @@ var JourneyMap = ({
   );
   const lw = Math.max(LINE_PX, 1 / k);
   const dash = (a, b) => `${a * lw / LINE_PX} ${b * lw / LINE_PX}`;
-  return /* @__PURE__ */ React10.createElement(
+  return /* @__PURE__ */ React11.createElement(
     "div",
     {
       ref: vp,
@@ -3732,12 +3780,31 @@ var JourneyMap = ({
       style: { ...board, backgroundSize: `${DOT_GAP * k}px ${DOT_GAP * k}px`, backgroundPosition: `${view.x}px ${view.y}px`, backgroundImage: DOT_GAP * k < 8 ? "none" : void 0 },
       onPointerDown: (e) => {
         if (e.button !== 0 || e.target.closest("[data-no-pan], .hit, button")) return;
+        if (e.pointerType === "touch") {
+          touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (touches.current.size >= 2) {
+            drag.current = null;
+            setPanning(false);
+            pinch.current = { d: spread3(), k: view.k };
+            e.currentTarget.setPointerCapture(e.pointerId);
+            return;
+          }
+        }
         const fr = e.target.closest(".dkj-fr")?.dataset.frame ?? null;
         drag.current = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, moved: false, frame: fr };
         lastFrame.current = fr;
         e.currentTarget.setPointerCapture(e.pointerId);
       },
       onPointerMove: (e) => {
+        if (touches.current.has(e.pointerId)) touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        const pn = pinch.current;
+        const [a, b] = [...touches.current.values()];
+        if (pn && a && b) {
+          const r = e.currentTarget.getBoundingClientRect();
+          const cx = (a.x + b.x) / 2 - r.left, cy = (a.y + b.y) / 2 - r.top, z = clampK(pn.k * spread3() / pn.d);
+          setView((v) => ({ k: z, x: cx - (cx - v.x) / v.k * z, y: cy - (cy - v.y) / v.k * z }));
+          return;
+        }
         const d = drag.current;
         if (!d) return;
         const dx = e.clientX - d.x, dy = e.clientY - d.y;
@@ -3747,7 +3814,13 @@ var JourneyMap = ({
         }
         if (d.moved) setView((v) => ({ ...v, x: d.vx + dx, y: d.vy + dy }));
       },
-      onPointerUp: () => {
+      onPointerCancel: (e) => {
+        letGoTouch(e.pointerId);
+        drag.current = null;
+        setPanning(false);
+      },
+      onPointerUp: (e) => {
+        if (letGoTouch(e.pointerId)) return;
         const d = drag.current;
         if (edit.editing) {
           if (d && !d.moved) edit.clear();
@@ -3768,20 +3841,20 @@ var JourneyMap = ({
         }
       }
     },
-    /* @__PURE__ */ React10.createElement(
+    /* @__PURE__ */ React11.createElement(
       "div",
       {
         className: `dkj-world${anim ? " anim" : ""}`,
         style: { transform: `translate(${view.x}px,${view.y}px) scale(${k})`, ["--f"]: `${13 / k}px`, ["--cap-off"]: `${24 / k}px`, ["--lab"]: Math.min(1, 1 / k) }
       },
-      L.stages.map((s) => /* @__PURE__ */ React10.createElement("div", { key: "stage" + s.key, className: "dkj-stage", style: { left: s.x, top: s.y, width: s.w, height: s.h } })),
-      /* @__PURE__ */ React10.createElement("svg", { className: "dkj-lines", "aria-hidden": "true" }, [...L.lines].sort((a, b) => Number(!!b.long && b.style !== "m") - Number(!!a.long && a.style !== "m")).map((l) => {
+      L.stages.map((s) => /* @__PURE__ */ React11.createElement("div", { key: "stage" + s.key, className: "dkj-stage", style: { left: s.x, top: s.y, width: s.w, height: s.h } })),
+      /* @__PURE__ */ React11.createElement("svg", { className: "dkj-lines", "aria-hidden": "true" }, [...L.lines].sort((a, b) => Number(!!b.long && b.style !== "m") - Number(!!a.long && a.style !== "m")).map((l) => {
         if (!visible(l) || l.S.length < 2) return null;
         const d = stepped(l.S);
         const c = light(l) ? MAIN : colourOf(l);
         const lt = on(l.id);
         const w = lt ? LINE_PX + 0.5 : l.style === "m" || l.style === "br" || l.style === "sy" ? LINE_PX : 1.2;
-        return /* @__PURE__ */ React10.createElement("g", { key: l.id, style: { opacity: active && !lt ? light(l) ? FADE / 2 : FADE : light(l) ? LIGHT_LINE : 1, transition: "opacity .12s" } }, lt ? /* @__PURE__ */ React10.createElement("path", { d, style: { stroke: c, opacity: 0.2 }, strokeWidth: LINE_PX + 5 }) : null, /* @__PURE__ */ React10.createElement("path", { d, style: { stroke: c }, strokeWidth: w, strokeDasharray: l.style === "br" ? dash(4, 3) : l.style === "sy" ? dash(1.5, 2.5) : void 0 }), /* @__PURE__ */ React10.createElement("path", { d: chevron(l.S), style: { stroke: c }, strokeWidth: w }), /* @__PURE__ */ React10.createElement("circle", { cx: l.S[0].x, cy: l.S[0].y, r: DOT_PX, style: { fill: c } }), l.style !== "tb" ? /* @__PURE__ */ React10.createElement(
+        return /* @__PURE__ */ React11.createElement("g", { key: l.id, style: { opacity: active && !lt ? light(l) ? FADE / 2 : FADE : light(l) ? LIGHT_LINE : 1, transition: "opacity .12s" } }, lt ? /* @__PURE__ */ React11.createElement("path", { d, style: { stroke: c, opacity: 0.2 }, strokeWidth: LINE_PX + 5 }) : null, /* @__PURE__ */ React11.createElement("path", { d, style: { stroke: c }, strokeWidth: w, strokeDasharray: l.style === "br" ? dash(4, 3) : l.style === "sy" ? dash(1.5, 2.5) : void 0 }), /* @__PURE__ */ React11.createElement("path", { d: chevron(l.S), style: { stroke: c }, strokeWidth: w }), /* @__PURE__ */ React11.createElement("circle", { cx: l.S[0].x, cy: l.S[0].y, r: DOT_PX, style: { fill: c } }), l.style !== "tb" ? /* @__PURE__ */ React11.createElement(
           "path",
           {
             className: "hit",
@@ -3804,11 +3877,11 @@ var JourneyMap = ({
         const inside = s.card.w - 2 * SPACE.large;
         let size2 = Math.min(band === "far" ? 40 : TEXT.page, inside / (word * 0.62));
         while (size2 > 14 && Math.ceil(s.title.length * 0.62 * size2 / inside) * size2 * 1.15 > s.card.h - 2 * SPACE.card) size2--;
-        return /* @__PURE__ */ React10.createElement("div", { key: "card" + s.key, className: "dkj-stagecard", role: "heading", "aria-level": 2, style: { left: s.card.x, top: s.card.y, width: s.card.w, height: s.card.h } }, band === "far" ? null : /* @__PURE__ */ React10.createElement("span", null, "Stage ", s.no), /* @__PURE__ */ React10.createElement("b", { style: { fontSize: size2 } }, s.title), band === "far" ? null : /* @__PURE__ */ React10.createElement("span", null, s.steps === 1 ? "1 step" : `${s.steps} steps`));
+        return /* @__PURE__ */ React11.createElement("div", { key: "card" + s.key, className: "dkj-stagecard", role: "heading", "aria-level": 2, style: { left: s.card.x, top: s.card.y, width: s.card.w, height: s.card.h } }, band === "far" ? null : /* @__PURE__ */ React11.createElement("span", null, "Stage ", s.no), /* @__PURE__ */ React11.createElement("b", { style: { fontSize: size2 } }, s.title), band === "far" ? null : /* @__PURE__ */ React11.createElement("span", null, s.steps === 1 ? "1 step" : `${s.steps} steps`));
       }),
       groups,
       cards,
-      /* @__PURE__ */ React10.createElement("svg", { className: "dkj-lines dkj-srcs", "aria-hidden": "true" }, sources.map(([key, s]) => /* @__PURE__ */ React10.createElement(
+      /* @__PURE__ */ React11.createElement("svg", { className: "dkj-lines dkj-srcs", "aria-hidden": "true" }, sources.map(([key, s]) => /* @__PURE__ */ React11.createElement(
         "rect",
         {
           key,
@@ -3832,28 +3905,28 @@ var JourneyMap = ({
           }
         }
       ))),
-      /* @__PURE__ */ React10.createElement(EditLayer, { edit, k, items: editItems, lines: editLines, capPx: 30 / k })
+      /* @__PURE__ */ React11.createElement(EditLayer, { edit, k, items: editItems, lines: editLines, capPx: 30 / k })
     ),
-    /* @__PURE__ */ React10.createElement(EditBar, { edit, stale: L.stale }),
-    /* @__PURE__ */ React10.createElement("div", { "data-no-pan": "", style: { position: "absolute", top: 12, right: 12, zIndex: 8, display: "flex", gap: SPACE.medium, alignItems: "center" } }, filter, band === "far" ? null : /* @__PURE__ */ React10.createElement(PointerTip, { show: tip }))
+    /* @__PURE__ */ React11.createElement(EditBar, { edit, stale: L.stale }),
+    /* @__PURE__ */ React11.createElement("div", { "data-no-pan": "", style: { position: "absolute", top: 12, right: 12, zIndex: 8, display: "flex", gap: SPACE.medium, alignItems: "center" } }, filter, band === "far" ? null : /* @__PURE__ */ React11.createElement(PointerTip, { show: tip }))
   );
 };
 var Overview = ({ model, names, open, openStory }) => {
   const menu = model.journeys.filter((j) => j.menu);
   const others = model.journeys.filter((j) => !j.menu && j.pages.length > 1);
-  const groups = model.groups.map((g) => ({ title: g.title, journeys: others.filter((j) => g.journeys.includes(j.id)) })).filter((g) => g.journeys.length);
-  const rest = others.filter((j) => !groups.some((g) => g.journeys.includes(j)));
+  const groups = model.groups.map((g2) => ({ title: g2.title, journeys: others.filter((j) => g2.journeys.includes(j.id)) })).filter((g2) => g2.journeys.length);
+  const rest = others.filter((j) => !groups.some((g2) => g2.journeys.includes(j)));
   if (rest.length) groups.push({ title: "Other journeys", journeys: rest });
-  const screen = (name, story) => /* @__PURE__ */ React10.createElement("li", { key: name + story }, /* @__PURE__ */ React10.createElement("button", { type: "button", className: "scr", disabled: !story, onClick: () => story && openStory(story) }, name));
-  const columns = (journeys) => /* @__PURE__ */ React10.createElement("ul", { className: "dkj-cols" }, journeys.map((j) => /* @__PURE__ */ React10.createElement("li", { key: j.id }, /* @__PURE__ */ React10.createElement("button", { type: "button", className: "sec", onClick: () => open(j.id) }, j.title), /* @__PURE__ */ React10.createElement("ul", null, [...j.pages].sort((a, b) => a.col - b.col || (a.row ?? 0) - (b.row ?? 0)).filter((p) => p.id !== j.start).map((p) => screen(names.page(p.id), p.story))))));
-  const pages = (title, list) => list.length ? /* @__PURE__ */ React10.createElement(React10.Fragment, null, /* @__PURE__ */ React10.createElement("h2", null, title), /* @__PURE__ */ React10.createElement("ul", { className: "dkj-ones" }, list)) : null;
-  return /* @__PURE__ */ React10.createElement("div", { className: "dkj-over" }, menu.length ? /* @__PURE__ */ React10.createElement("div", { className: "dkj-tree" }, /* @__PURE__ */ React10.createElement("b", null, "Main menu"), /* @__PURE__ */ React10.createElement("span", { className: "stem" }), columns(menu)) : null, groups.map((g) => /* @__PURE__ */ React10.createElement(React10.Fragment, { key: g.title }, groups.length > 1 ? /* @__PURE__ */ React10.createElement("h2", null, g.title.split("/").join(" / ")) : menu.length ? /* @__PURE__ */ React10.createElement("h2", null, "Not in the menu") : null, columns(g.journeys))), pages("Single pages", model.journeys.filter((j) => !j.menu && j.pages.length === 1).map((j) => screen(j.title, j.pages[0].story))), pages("Page for an address that does not exist", model.notFound.map((x) => screen(x.story && names.at(x.story) || x.pattern || "(unknown)", x.story))), pages("Not on any journey", model.notReached.map((id) => screen(names.at(id) || id, model.pages[id]?.story))), !model.journeys.length ? /* @__PURE__ */ React10.createElement("p", null, "The code shows no journeys yet.") : null);
+  const screen = (name, story) => /* @__PURE__ */ React11.createElement("li", { key: name + story }, /* @__PURE__ */ React11.createElement("button", { type: "button", className: "scr", disabled: !story, onClick: () => story && openStory(story) }, name));
+  const columns = (journeys) => /* @__PURE__ */ React11.createElement("ul", { className: "dkj-cols" }, journeys.map((j) => /* @__PURE__ */ React11.createElement("li", { key: j.id }, /* @__PURE__ */ React11.createElement("button", { type: "button", className: "sec", onClick: () => open(j.id) }, j.title), /* @__PURE__ */ React11.createElement("ul", null, [...j.pages].sort((a, b) => a.col - b.col || (a.row ?? 0) - (b.row ?? 0)).filter((p) => p.id !== j.start).map((p) => screen(names.page(p.id), p.story))))));
+  const pages = (title, list) => list.length ? /* @__PURE__ */ React11.createElement(React11.Fragment, null, /* @__PURE__ */ React11.createElement("h2", null, title), /* @__PURE__ */ React11.createElement("ul", { className: "dkj-ones" }, list)) : null;
+  return /* @__PURE__ */ React11.createElement("div", { className: "dkj-over" }, menu.length ? /* @__PURE__ */ React11.createElement("div", { className: "dkj-tree" }, /* @__PURE__ */ React11.createElement("b", null, "Main menu"), /* @__PURE__ */ React11.createElement("span", { className: "stem" }), columns(menu)) : null, groups.map((g2) => /* @__PURE__ */ React11.createElement(React11.Fragment, { key: g2.title }, groups.length > 1 ? /* @__PURE__ */ React11.createElement("h2", null, g2.title.split("/").join(" / ")) : menu.length ? /* @__PURE__ */ React11.createElement("h2", null, "Not in the menu") : null, columns(g2.journeys))), pages("Single pages", model.journeys.filter((j) => !j.menu && j.pages.length === 1).map((j) => screen(j.title, j.pages[0].story))), pages("Page for an address that does not exist", model.notFound.map((x) => screen(x.story && names.at(x.story) || x.pattern || "(unknown)", x.story))), pages("Not on any journey", model.notReached.map((id) => screen(names.at(id) || id, model.pages[id]?.story))), !model.journeys.length ? /* @__PURE__ */ React11.createElement("p", null, "The code shows no journeys yet.") : null);
 };
 var ALL = "(all)";
 var ShowMenu = ({ menu, hidden, set }) => {
   const { kinds, situations } = menu;
   if (!kinds.length && !situations.length) return null;
-  const row = (k) => /* @__PURE__ */ React10.createElement(
+  const row = (k) => /* @__PURE__ */ React11.createElement(
     CheckRow,
     {
       key: k,
@@ -3868,7 +3941,7 @@ var ShowMenu = ({ menu, hidden, set }) => {
     }
   );
   const off = [...kinds, ...situations].filter((k) => hidden.has(k)).length;
-  return /* @__PURE__ */ React10.createElement(MenuButton, { label: "Filter the map", text: off ? `Filter (${off} hidden)` : "Filter" }, /* @__PURE__ */ React10.createElement("div", { "data-no-pan": "", style: { maxHeight: "60vh", maxWidth: 320, overflow: "auto" } }, kinds.map(row), situations.length ? /* @__PURE__ */ React10.createElement("div", { style: { marginTop: kinds.length ? SPACE.card : 0 } }, /* @__PURE__ */ React10.createElement(Muted, null, "Situations")) : null, situations.map(row)));
+  return /* @__PURE__ */ React11.createElement(MenuButton, { label: "Filter the map", text: off ? `Filter (${off} hidden)` : "Filter" }, /* @__PURE__ */ React11.createElement("div", { "data-no-pan": "", style: { maxHeight: "60vh", maxWidth: 320, overflow: "auto" } }, kinds.map(row), situations.length ? /* @__PURE__ */ React11.createElement("div", { style: { marginTop: kinds.length ? SPACE.card : 0 } }, /* @__PURE__ */ React11.createElement(Muted, null, "Situations")) : null, situations.map(row)));
 };
 var Tab = ({ journey }) => {
   const api = useStorybookApi2();
@@ -3877,18 +3950,18 @@ var Tab = ({ journey }) => {
   const measure = useMeasure(P.font);
   const state = useStorybookState2();
   const entries = useMemo(() => indexOf(state.index), [state.index]);
-  const [result, setResult] = useState6(null);
-  const [asked, setAsked] = useState6(0);
+  const [result, setResult] = useState7(null);
+  const [asked, setAsked] = useState7(0);
   const spot = useMemo(() => new URLSearchParams(window.location.search).get("spot"), []);
-  const [lit, setLit] = useState6(null);
+  const [lit, setLit] = useState7(null);
   const emit = useChannel3({ [EVT_MODEL]: (r) => setResult(r), [FORCE_REMOUNT2]: () => setAsked((n) => n + 1) });
   const production = PUBLISHED;
   const published = usePublished();
-  useEffect4(() => {
+  useEffect5(() => {
     if (published) setResult(published.result);
   }, [published]);
   const indexKey = entries.map((e) => e.id).join("|");
-  useEffect4(() => {
+  useEffect5(() => {
     if (production || !entries.length) return;
     emit(EVT_REQUEST, { index: entries, again: asked > 0 });
   }, [indexKey, asked]);
@@ -3898,25 +3971,25 @@ var Tab = ({ journey }) => {
   const names = useMemo(() => model ? namesOf(model, stories) : null, [model, stories]);
   const current = model?.journeys.some((j) => j.id === journey) ? journey : ALL;
   const whole2 = useMemo(() => model?.journeys.find((x) => x.id === current), [model, current]);
-  const [hidden, setHidden] = useState6(/* @__PURE__ */ new Set());
+  const [hidden, setHidden] = useState7(/* @__PURE__ */ new Set());
   const menu = useMemo(() => whole2 && names ? menuOf(whole2, names) : null, [whole2, names]);
   const J = useMemo(() => whole2 && names && withStages(without(whole2, names, hidden), stories), [whole2, names, hidden, stories]);
   const [globals] = useGlobals3();
   const viewportParam = useParameter2("viewport", void 0);
-  const [picked, setPicked] = useState6(() => addons4.getChannel().last(EVT_SCREEN_SIZE)?.[0]);
+  const [picked, setPicked] = useState7(() => addons4.getChannel().last(EVT_SCREEN_SIZE)?.[0]);
   useChannel3({ [EVT_SCREEN_SIZE]: (s) => setPicked(s) });
   const size = screenSize(globals, viewportParam, picked, window.__designKitStartSize);
   const look = globalsText(globals);
   const frameW = size.w > size.h ? FW_WIDE : FW;
   const frameH = Math.round(frameW * size.h / size.w);
-  const [anchors, setAnchors] = useState6(void 0);
+  const [anchors, setAnchors] = useState7(void 0);
   const edit = useLayoutEdit(model && current !== ALL ? current : null, !production, published?.layouts);
   const L = useMemo(
     () => model && names && J && J.pages.length ? layout(model, J, names, measure, frameH, anchors, edit.loaded ? edit.layout : void 0, frameW) : null,
     [model, names, J, measure, frameW, frameH, anchors, edit.on, edit.loaded, edit.layout]
   );
-  useEffect4(() => shareEdit({ edit }));
-  useEffect4(() => () => shareEdit(null), []);
+  useEffect5(() => shareEdit({ edit }));
+  useEffect5(() => () => shareEdit(null), []);
   const open = (id) => {
     const map = Object.values(state.index ?? {}).find((e) => {
       const x = e;
@@ -3927,26 +4000,26 @@ var Tab = ({ journey }) => {
   const openOnCanvas = (id) => api.navigate(`/story/${id}`);
   let body;
   if (production && published === null)
-    body = /* @__PURE__ */ React10.createElement(Empty, { title: "No journey map in this Storybook", text: "It was published without the design kit's Journeys, or its map could not be saved." });
-  else if (!result) body = /* @__PURE__ */ React10.createElement(Empty, { title: production ? "Opening the map\u2026" : "Reading the code\u2026", text: production ? "" : "The first read of a project can take a few seconds." });
-  else if (!result.ok) body = /* @__PURE__ */ React10.createElement(Empty, { title: "The code could not be read", text: `${result.error}.` });
-  else if (!model || !names) body = /* @__PURE__ */ React10.createElement(Empty, { title: "The map could not be drawn", text: `${norm3?.problems.join("; ") ?? "there is no model"}.` });
+    body = /* @__PURE__ */ React11.createElement(Empty, { title: "No journey map in this Storybook", text: "It was published without the design kit's Journeys, or its map could not be saved." });
+  else if (!result) body = /* @__PURE__ */ React11.createElement(Empty, { title: production ? "Opening the map\u2026" : "Reading the code\u2026", text: production ? "" : "The first read of a project can take a few seconds." });
+  else if (!result.ok) body = /* @__PURE__ */ React11.createElement(Empty, { title: "The code could not be read", text: `${result.error}.` });
+  else if (!model || !names) body = /* @__PURE__ */ React11.createElement(Empty, { title: "The map could not be drawn", text: `${norm3?.problems.join("; ") ?? "there is no model"}.` });
   else
-    body = /* @__PURE__ */ React10.createElement(React10.Fragment, null, current === ALL ? /* @__PURE__ */ React10.createElement(Overview, { model, names, open, openStory: openOnCanvas }) : L ? /* @__PURE__ */ React10.createElement(JourneyMap, { key: current, L, measure, names, lit, setLit, openJourney: open, openStory: openOnCanvas, size, globals: look, settled: Object.keys(globals).length > 0, addressOf: (id) => model.pages[id]?.patterns?.[0], onAnchors: setAnchors, spot, journeyTitle: J?.title ?? "", edit, filter: menu && /* @__PURE__ */ React10.createElement(ShowMenu, { menu, hidden, set: setHidden }) }) : /* @__PURE__ */ React10.createElement("div", { className: "dkj-over" }, menu && hidden.size ? /* @__PURE__ */ React10.createElement("div", { style: { display: "flex", justifyContent: "flex-end", padding: SPACE.card } }, /* @__PURE__ */ React10.createElement(ShowMenu, { menu, hidden, set: setHidden })) : null, /* @__PURE__ */ React10.createElement(Empty, { title: J?.title ?? "This journey", text: hidden.size ? "Everything is hidden." : "This journey has no pages, so there is nothing to draw." })));
-  return /* @__PURE__ */ React10.createElement("div", { className: "dkj" }, /* @__PURE__ */ React10.createElement("style", null, css(M, P)), /* @__PURE__ */ React10.createElement("div", { className: "dkj-body" }, body));
+    body = /* @__PURE__ */ React11.createElement(React11.Fragment, null, current === ALL ? /* @__PURE__ */ React11.createElement(Overview, { model, names, open, openStory: openOnCanvas }) : L ? /* @__PURE__ */ React11.createElement(JourneyMap, { key: current, L, measure, names, lit, setLit, openJourney: open, openStory: openOnCanvas, size, globals: look, settled: Object.keys(globals).length > 0, addressOf: (id) => model.pages[id]?.patterns?.[0], onAnchors: setAnchors, spot, journeyTitle: J?.title ?? "", edit, filter: menu && /* @__PURE__ */ React11.createElement(ShowMenu, { menu, hidden, set: setHidden }) }) : /* @__PURE__ */ React11.createElement("div", { className: "dkj-over" }, menu && hidden.size ? /* @__PURE__ */ React11.createElement("div", { style: { display: "flex", justifyContent: "flex-end", padding: SPACE.card } }, /* @__PURE__ */ React11.createElement(ShowMenu, { menu, hidden, set: setHidden })) : null, /* @__PURE__ */ React11.createElement(Empty, { title: J?.title ?? "This journey", text: hidden.size ? "Everything is hidden." : "This journey has no pages, so there is nothing to draw." })));
+  return /* @__PURE__ */ React11.createElement("div", { className: "dkj" }, /* @__PURE__ */ React11.createElement("style", null, css(M, P)), /* @__PURE__ */ React11.createElement("div", { className: "dkj-body" }, body));
 };
-var Empty = ({ title, text }) => /* @__PURE__ */ React10.createElement("div", { style: { flex: 1, overflow: "auto", padding: SPACE.large } }, /* @__PURE__ */ React10.createElement("div", { className: "dkj-empty", role: "status" }, /* @__PURE__ */ React10.createElement("b", null, title), /* @__PURE__ */ React10.createElement("span", null, text)));
+var Empty = ({ title, text }) => /* @__PURE__ */ React11.createElement("div", { style: { flex: 1, overflow: "auto", padding: SPACE.large } }, /* @__PURE__ */ React11.createElement("div", { className: "dkj-empty", role: "status" }, /* @__PURE__ */ React11.createElement("b", null, title), /* @__PURE__ */ React11.createElement("span", null, text)));
 var MapStage = () => {
   const { storyId, index } = useStorybookState2();
   const tags = storyId && index?.[storyId]?.tags || [];
   if (!tags.includes(MAP_TAG2)) return null;
   const journey = tags.find((t) => t.startsWith("journey:"))?.slice("journey:".length) ?? ALL;
-  return /* @__PURE__ */ React10.createElement("div", { style: { position: "absolute", inset: 0, zIndex: 10, display: "flex" } }, /* @__PURE__ */ React10.createElement(Tab, { key: journey, journey }));
+  return /* @__PURE__ */ React11.createElement("div", { style: { position: "absolute", inset: 0, zIndex: 10, display: "flex" } }, /* @__PURE__ */ React11.createElement(Tab, { key: journey, journey }));
 };
 addons4.register(ADDON_ID, () => {
-  if (!PUBLISHED) addToTab("edit", { id: "edit-layout", order: 10, on: "map", render: () => /* @__PURE__ */ React10.createElement(EditPanel, null) });
+  if (!PUBLISHED) addToTab("edit", { id: "edit-layout", order: 10, on: "map", render: () => /* @__PURE__ */ React11.createElement(EditPanel, null) });
   addons4.add(`${ADDON_ID}/map`, {
     type: types3.PREVIEW,
-    render: ({ children }) => /* @__PURE__ */ React10.createElement(React10.Fragment, null, children, /* @__PURE__ */ React10.createElement(MapStage, null))
+    render: ({ children }) => /* @__PURE__ */ React11.createElement(React11.Fragment, null, children, /* @__PURE__ */ React11.createElement(MapStage, null))
   });
 });
