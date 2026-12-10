@@ -26,6 +26,7 @@ import { PUBLISHED, usePublished } from './map/published';
 import { ListTip, PointerTip, Tip, type PointerTipShow } from '../../kit-ui/tip';
 import { bounds, CAP, CARD_FOOT, CARD_TEXT, FW, FW_WIDE, type Anchors, chevron, isCut, isNoName, layout, PILL_H, PILL_MAX, stepped, wordsOf, type Box, type MapLayout, type MapLine, type Measure } from './map/layout';
 import { copyText } from '../../kit-ui/copy';
+import { onMapAsk, sayMapScale } from '../../kit-ui/map-zoom';
 import { CORNER, DOT_GAP, SPACE, TEXT } from '../../kit-ui/sizes';
 import { IconButton } from '../../kit-ui/icon-button';
 import { KitIcon, type KitIconName } from '../../kit-ui/icons';
@@ -592,6 +593,39 @@ const JourneyMap = ({
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
   }, [letGo]);
+  // The toolbar's zoom (- / Fit / 100% / +) works the map while it is shown, and shows its scale
+  const viewNow = useRef(view);
+  viewNow.current = view;
+  useEffect(() => sayMapScale(view.k), [view.k]);
+  useEffect(() => () => sayMapScale(null), []);
+  useEffect(
+    () =>
+      onMapAsk((a) => {
+        const el = vp.current;
+        if (!el) return;
+        touched.current = true;
+        if ('kind' in a && a.kind === 'fit') return fit(true, true);
+        const v = viewNow.current;
+        const z = clampK('factor' in a ? v.k * a.factor : 1), cx = el.clientWidth / 2, cy = el.clientHeight / 2;
+        go({ k: z, x: cx - ((cx - v.x) / v.k) * z, y: cy - ((cy - v.y) / v.k) * z }, true);
+      }),
+    [fit, go]
+  );
+  // Two fingers on the board: pinch to zoom (one finger still moves it)
+  const touches = useRef(new Map<number, { x: number; y: number }>());
+  const pinch = useRef<{ d: number; k: number } | null>(null);
+  const spread = () => {
+    const [a, b] = [...touches.current.values()];
+    return a && b ? Math.hypot(a.x - b.x, a.y - b.y) || 1 : 1;
+  };
+  const letGoTouch = (id: number) => {
+    touches.current.delete(id);
+    if (!pinch.current) return false;
+    if (touches.current.size < 2) pinch.current = null;
+    drag.current = null;
+    setPanning(false);
+    return true;
+  };
 
   const editKey = (id: string) => (edit.editing ? L.lines.find((l) => l.id === id)?.key : undefined);
   // far out the pointer crosses lines all the time: only a click counts there
@@ -886,12 +920,31 @@ const JourneyMap = ({
       style={{ ...board, backgroundSize: `${DOT_GAP * k}px ${DOT_GAP * k}px`, backgroundPosition: `${view.x}px ${view.y}px`, backgroundImage: DOT_GAP * k < 8 ? 'none' : undefined }}
       onPointerDown={(e) => {
         if (e.button !== 0 || (e.target as HTMLElement).closest('[data-no-pan], .hit, button')) return;
+        if (e.pointerType === 'touch') {
+          touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (touches.current.size >= 2) {
+            drag.current = null;
+            setPanning(false);
+            pinch.current = { d: spread(), k: view.k };
+            (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+            return;
+          }
+        }
         const fr = (e.target as HTMLElement).closest<HTMLElement>('.dkj-fr')?.dataset.frame ?? null;
         drag.current = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, moved: false, frame: fr };
         lastFrame.current = fr;
         (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
       }}
       onPointerMove={(e) => {
+        if (touches.current.has(e.pointerId)) touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        const pn = pinch.current;
+        const [a, b] = [...touches.current.values()];
+        if (pn && a && b) {
+          const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+          const cx = (a.x + b.x) / 2 - r.left, cy = (a.y + b.y) / 2 - r.top, z = clampK((pn.k * spread()) / pn.d);
+          setView((v) => ({ k: z, x: cx - ((cx - v.x) / v.k) * z, y: cy - ((cy - v.y) / v.k) * z }));
+          return;
+        }
         const d = drag.current;
         if (!d) return;
         const dx = e.clientX - d.x, dy = e.clientY - d.y;
@@ -901,7 +954,13 @@ const JourneyMap = ({
         }
         if (d.moved) setView((v) => ({ ...v, x: d.vx + dx, y: d.vy + dy }));
       }}
-      onPointerUp={() => {
+      onPointerCancel={(e) => {
+        letGoTouch(e.pointerId);
+        drag.current = null;
+        setPanning(false);
+      }}
+      onPointerUp={(e) => {
+        if (letGoTouch(e.pointerId)) return;
         const d = drag.current;
         // a click on a screen zooms to it; a click on the board (not a drag) lets go
         if (edit.editing) {
