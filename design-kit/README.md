@@ -21,9 +21,8 @@ A Storybook add-on for designers. Each part is switched on by itself in `.storyb
 
 ## Install
 
-1. Copy this `design-kit` folder into your project. It comes ready built.
-2. In your project's `package.json`: `"storybook-design-kit": "file:./design-kit"`, then `npm install`.
-3. In `.storybook/main.ts`:
+1. `npm install -D storybook-design-kit`
+2. In `.storybook/main.ts`:
 
 ```ts
 const config = {
@@ -60,6 +59,10 @@ const config = {
 - Journey maps work with React only. Their pictures need Playwright in the project (`npx playwright install chromium`).
 - Edit mode saves into the code, so it works only in `storybook dev`, not in a published Storybook.
 - With any part on, Storybook's Actions and Interactions tabs start hidden. To show them: `features: { actions: true, interactions: true }` in your Storybook main file.
+
+## Status
+
+Experimental.
 
 ## Licence
 
